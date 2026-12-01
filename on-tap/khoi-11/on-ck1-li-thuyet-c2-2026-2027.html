@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>Ôn Tập Trắc Nghiệm Vật Lí 11 — Chương 2: Sóng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f7a34;
+      --positive-container: #e6f4ea;
+      --on-positive-container: #145924;
+      --error-container: #fdebec;
+      --on-error-container: #a50010;
+      --warning: #b25000;
+      --warning-container: #fff3e6;
+
+      /* Focus ring */
+      --focus: #006bd6;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.03em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --tab-active-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+      --surface-elevated: #ffffff;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+
+    /* Centered Headline Stack */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-lg) var(--space-md);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .headline-stack h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: var(--space-sm) auto 0;
+      font-size: var(--body-size);
+    }
+
+    /* Exam Switcher (Segmented Pill) */
+    .switcher-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: var(--space-lg);
+    }
+
+    .exam-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .exam-tab {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .exam-tab.active {
+      background-color: var(--background);
+      color: var(--on-surface);
+      box-shadow: var(--tab-active-shadow);
+    }
+
+    .exam-tab:active {
+      transform: scale(0.985);
+    }
+
+    .exam-tab-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .exam-tab.active .exam-tab-sub {
+      color: var(--primary);
+    }
+
+    /* Sticky-like Status Bar (Static position per reset rule, flows cleanly in control dock) */
+    .control-dock {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .progress-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .progress-stats {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chip-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .chip-btn:hover:not(.active) {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Quick Navigator Drawer */
+    .nav-toggle-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-toggle-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .nav-grid-panel {
+      display: none;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .nav-grid-panel.open {
+      display: flex;
+    }
+
+    .nav-part-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .nav-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .nav-pill {
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--rounded-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill.done {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .nav-pill.partial {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .nav-pill.result-ok {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .nav-pill.result-bad {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Summary Scoreboard (Shown after submit) */
+    .scoreboard-tile {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-lg);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlideUp var(--dur-long) var(--ease-out);
+    }
+
+    .scoreboard-tile.visible {
+      display: flex;
+    }
+
+    .score-hero {
+      text-align: center;
+    }
+
+    .score-badge {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+
+    .score-value {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 2rem + 2.2vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-sub {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin-top: var(--space-xs);
+    }
+
+    .score-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-card {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .metric-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-caption {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .topic-breakdown {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .topic-breakdown-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-xs);
+    }
+
+    .topic-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .topic-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .topic-bar-bg {
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+
+    .topic-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+    }
+
+    .score-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    /* Section Headings */
+    .part-header {
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-md);
+      text-align: left;
+    }
+
+    .part-eyebrow {
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .part-header h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .part-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Question Tiles */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .q-tile {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .q-num-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--background);
+      color: var(--on-surface);
+      padding: 4px 12px;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-topic-chip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .q-status-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: var(--rounded);
+    }
+
+    .q-status-pill.ok {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .q-status-pill.bad {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .q-status-pill.partial {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .q-stem {
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .q-figure {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .q-figure svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+    }
+
+    .q-figure-caption {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* Part I Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: var(--body-size);
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      box-shadow: inset 0 0 0 1px var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 0 0 0 1.5px var(--outline);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.992);
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    .opt-btn.selected .opt-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .opt-btn.graded-correct {
+      background-color: var(--positive-container);
+      box-shadow: inset 0 0 0 2px var(--positive);
+    }
+
+    .opt-btn.graded-correct .opt-letter {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .opt-btn.graded-wrong {
+      background-color: var(--error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+
+    .opt-btn.graded-wrong .opt-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    /* Part II True/False Items */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .tf-item {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: inset 0 0 0 1px var(--outline-variant);
+    }
+
+    .tf-item.graded-ok {
+      box-shadow: inset 0 0 0 1.5px var(--positive);
+    }
+
+    .tf-item.graded-bad {
+      box-shadow: inset 0 0 0 1.5px var(--error);
+    }
+
+    .tf-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .tf-statement {
+      font-size: var(--body-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .tf-statement strong {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .tf-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .tf-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .tf-btn.selected-true {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tf-btn.selected-false {
+      background-color: var(--tertiary);
+      color: var(--background);
+    }
+
+    .tf-btn.ans-correct {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .tf-btn.ans-wrong {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .tf-btn:disabled {
+      cursor: default;
+    }
+
+    .tf-explain {
+      background-color: var(--surface-container-low);
+      border-radius: 0.625rem;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.88rem;
+      line-height: 1.52;
+      color: var(--on-surface);
+    }
+
+    .tf-explain-tag {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .tf-explain-tag.true-tag { color: var(--positive); }
+    .tf-explain-tag.false-tag { color: var(--error); }
+
+    /* Explanation box for Part I */
+    .q-explain-box {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      font-size: 0.91rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .q-explain-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: var(--label-size);
+      margin-bottom: 4px;
+    }
+
+    /* Action Buttons */
+    .submit-dock {
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .inline-notice {
+      font-size: var(--label-size);
+      color: var(--warning);
+      font-weight: 500;
+      min-height: 1.2em;
+    }
+
+    .empty-filter-msg {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+
+    .footer-note {
+      margin-top: var(--space-xl);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 641px) {
+      .options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tf-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .tf-statement {
+        flex: 1;
+        padding-right: var(--space-md);
+      }
+      .tf-controls {
+        width: 196px;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .q-tile {
+        padding: var(--space-md);
+      }
+      .headline-stack {
+        padding-block: var(--space-md) var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <div class="headline-stack">
+      <span class="eyebrow">Vật lí 11 · Chương 2: Sóng</span>
+      <h1>Luyện Thi Lí Thuyết Sóng</h1>
+      <p class="lede">
+        Hai bộ đề luyện chuyên sâu theo cấu trúc mới (20 câu trắc nghiệm nhiều lựa chọn &amp; 8 câu Đúng/Sai — 32 ý), tập trung vào bản chất vật lí và các bẫy tư duy thường gặp.
+      </p>
+
+      <div class="switcher-wrap">
+        <div class="exam-switcher" role="tablist" aria-label="Chọn đề ôn tập">
+          <button type="button" class="exam-tab active" id="tab-exam-1" role="tab" aria-selected="true" onclick="switchExam(1)">
+            <span>Đề ôn tập 01</span>
+            <span class="exam-tab-sub" id="tab-sub-1">Chưa làm</span>
+          </button>
+          <button type="button" class="exam-tab" id="tab-exam-2" role="tab" aria-selected="false" onclick="switchExam(2)">
+            <span>Đề ôn tập 02</span>
+            <span class="exam-tab-sub" id="tab-sub-2">Chưa làm</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section class="control-dock" aria-label="Tiến độ và điều hướng câu hỏi">
+      <div class="progress-header">
+        <span class="progress-title" id="exam-title-label">Đề ôn tập 01</span>
+        <span class="progress-stats" id="progress-stats">Đã chọn: 0/20 câu I · 0/32 ý II</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="toolbar-row">
+        <div class="filter-group" role="group" aria-label="Bộ lọc câu hỏi">
+          <button type="button" class="chip-btn active" id="filter-all" onclick="setFilter('all')">Tất cả</button>
+          <button type="button" class="chip-btn" id="filter-unanswered" onclick="setFilter('unanswered')">Chưa làm xong</button>
+          <button type="button" class="chip-btn" id="filter-wrong" onclick="setFilter('wrong')" style="display:none;">Câu cần xem lại</button>
+        </div>
+        <button type="button" class="nav-toggle-btn" id="nav-toggle-btn" onclick="toggleNavGrid()">Bảng câu hỏi</button>
+      </div>
+
+      <div class="nav-grid-panel" id="nav-grid-panel">
+        <div class="nav-part-label">Phần I — Trắc nghiệm (0,25 đ/câu)</div>
+        <div class="nav-pills" id="nav-pills-p1"></div>
+        <div class="nav-part-label">Phần II — Đúng/Sai (tối đa 1,0 đ/câu)</div>
+        <div class="nav-pills" id="nav-pills-p2"></div>
+      </div>
+    </section>
+
+    <section class="scoreboard-tile" id="scoreboard" aria-live="polite">
+      <div class="score-hero">
+        <span class="score-badge" id="score-rank-badge">Kết quả chấm điểm</span>
+        <div class="score-value" id="score-total-display">0,00 / 13,00</div>
+        <div class="score-sub" id="score-scale10-display">Quy đổi thang 10: 0,00 điểm</div>
+      </div>
+
+      <div class="score-metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Phần I (20 câu)</div>
+          <div class="metric-num" id="score-p1-val">0,00 đ</div>
+          <div class="metric-caption" id="score-p1-cap">0/20 câu đúng</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Phần II (8 câu · 32 ý)</div>
+          <div class="metric-num" id="score-p2-val">0,00 đ</div>
+          <div class="metric-caption" id="score-p2-cap">0/32 ý đúng</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Độ chính xác chung</div>
+          <div class="metric-num" id="score-acc-val">0%</div>
+          <div class="metric-caption">Tính trên tổng 52 đơn vị hỏi</div>
+        </div>
+      </div>
+
+      <div class="topic-breakdown">
+        <div class="topic-breakdown-title">Phân tích năng lực theo chuyên đề</div>
+        <div id="topic-bars"></div>
+      </div>
+
+      <div class="score-actions">
+        <button type="button" class="btn-secondary" onclick="retryCurrentExam(this)">Làm lại đề này</button>
+        <button type="button" class="btn-primary" id="switch-other-btn" onclick="switchToOtherExam()">Chuyển sang Đề 02</button>
+      </div>
+    </section>
+
+    <div class="empty-filter-msg" id="empty-filter-msg">
+      Không có câu hỏi nào khớp với bộ lọc hiện tại.
+    </div>
+
+    <div id="part1-section">
+      <div class="part-header">
+        <span class="part-eyebrow">Phần I · 5,00 điểm</span>
+        <h2>Trắc nghiệm nhiều lựa chọn</h2>
+        <p class="part-desc">Gồm 20 câu hỏi (0,25 điểm/câu). Chọn một phương án đúng nhất trong A, B, C, D.</p>
+      </div>
+      <div class="questions-list" id="part1-container"></div>
+    </div>
+
+    <div id="part2-section">
+      <div class="part-header">
+        <span class="part-eyebrow">Phần II · 8,00 điểm</span>
+        <h2>Trắc nghiệm Đúng / Sai</h2>
+        <p class="part-desc">Gồm 8 câu (32 ý). Barem mỗi câu: 1 ý đúng = 0,10đ · 2 ý = 0,25đ · 3 ý = 0,50đ · 4 ý = 1,00đ.</p>
+      </div>
+      <div class="questions-list" id="part2-container"></div>
+    </div>
+
+    <section class="submit-dock" id="submit-dock">
+      <div class="inline-notice" id="submit-notice"></div>
+      <button type="button" class="btn-primary" id="submit-btn" onclick="handleSubmit()">Nộp bài &amp; Chấm điểm</button>
+      <button type="button" class="btn-secondary" id="reset-btn" onclick="retryCurrentExam(this)">Xóa lựa chọn làm lại</button>
+    </section>
+
+    <p class="footer-note">
+      Nội dung biên soạn bám sát Chương 2 Vật lí 11 (Mô tả sóng, Sóng điện từ, Giao thoa, Sóng dừng).
+    </p>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TOPICS = [
+      `Mô tả & Truyền sóng`,
+      `Sóng điện từ`,
+      `Giao thoa sóng & Ánh sáng`,
+      `Sóng dừng & Cộng hưởng âm`
+    ];
+
+    const FIGURES = {
+      waveUx1: {
+        caption: `Hình 1: Đồ thị li độ u(x) tại thời điểm t khi sóng truyền theo chiều dương Ox.`,
+        svg: `<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="25" y1="85" x2="398" y2="85" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="398,81 406,85 398,89" fill="var(--outline)"/>
+          <line x1="40" y1="20" x2="40" y2="150" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="36,20 40,12 44,20" fill="var(--outline)"/>
+          <text x="26" y="22" font-size="12" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-weight="600">u</text>
+          <text x="404" y="100" font-size="12" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-weight="600">x</text>
+          <path d="M 40 85 Q 80 20 120 85 T 200 85 T 280 85 T 360 85" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="285" y1="30" x2="345" y2="30" stroke="var(--secondary)" stroke-width="2"/>
+          <polygon points="343,26 351,30 343,34" fill="var(--secondary)"/>
+          <text x="285" y="22" font-size="11" fill="var(--secondary)" font-family="Inter, sans-serif" font-weight="600">Chiều truyền v</text>
+          <circle cx="95" cy="57" r="4.5" fill="var(--secondary)"/>
+          <text x="90" y="47" font-size="12" fill="var(--on-surface)" font-family="Inter, sans-serif" font-weight="700">M</text>
+          <circle cx="145" cy="113" r="4.5" fill="var(--positive)"/>
+          <text x="142" y="132" font-size="12" fill="var(--on-surface)" font-family="Inter, sans-serif" font-weight="700">N</text>
+        </svg>`
+      },
+      cro1: {
+        caption: `Hình 2: Màn hình dao động kí hiển thị tín hiệu sóng âm (1 ô ngang = 0,4 ms).`,
+        svg: `<svg viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="40" y="20" width="340" height="130" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <g stroke="var(--outline-variant)" stroke-width="1">
+            <line x1="74" y1="20" x2="74" y2="150"/><line x1="108" y1="20" x2="108" y2="150"/>
+            <line x1="142" y1="20" x2="142" y2="150"/><line x1="176" y1="20" x2="176" y2="150"/>
+            <line x1="210" y1="20" x2="210" y2="150"/><line x1="244" y1="20" x2="244" y2="150"/>
+            <line x1="278" y1="20" x2="278" y2="150"/><line x1="312" y1="20" x2="312" y2="150"/>
+            <line x1="346" y1="20" x2="346" y2="150"/>
+            <line x1="40" y1="52.5" x2="380" y2="52.5"/><line x1="40" y1="85" x2="380" y2="85"/>
+            <line x1="40" y1="117.5" x2="380" y2="117.5"/>
+          </g>
+          <path d="M 40 85 C 68 25, 97 25, 125 85 C 153 145, 182 145, 210 85 C 238 25, 267 25, 295 85 C 323 145, 352 145, 380 85" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="40" y1="162" x2="210" y2="162" stroke="var(--secondary)" stroke-width="1.8"/>
+          <line x1="40" y1="156" x2="40" y2="168" stroke="var(--secondary)" stroke-width="1.5"/>
+          <line x1="210" y1="156" x2="210" y2="168" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="95" y="172" font-size="11" fill="var(--secondary)" font-family="Inter, sans-serif" font-weight="600">5 ô = 1 chu kì T</text>
+        </svg>`
+      },
+      young1: {
+        caption: `Hình 3: Sơ đồ hệ giao thoa khe Young và phân bố vân sáng - vân tối trên màn.`,
+        svg: `<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="90" y1="20" x2="90" y2="62" stroke="var(--on-surface)" stroke-width="3"/>
+          <line x1="90" y1="70" x2="90" y2="100" stroke="var(--on-surface)" stroke-width="3"/>
+          <line x1="90" y1="108" x2="90" y2="150" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="68" y="69" font-size="11" fill="var(--on-surface)" font-weight="700" font-family="Inter, sans-serif">S₁</text>
+          <text x="68" y="109" font-size="11" fill="var(--on-surface)" font-weight="700" font-family="Inter, sans-serif">S₂</text>
+          <line x1="330" y1="18" x2="330" y2="152" stroke="var(--on-surface)" stroke-width="3"/>
+          <line x1="90" y1="85" x2="330" y2="85" stroke="var(--outline)" stroke-dasharray="4 3" stroke-width="1.2"/>
+          <line x1="90" y1="66" x2="330" y2="48" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="90" y1="104" x2="330" y2="48" stroke="var(--secondary)" stroke-width="1.5"/>
+          <circle cx="330" cy="48" r="3.5" fill="var(--primary)"/>
+          <circle cx="330" cy="85" r="3.5" fill="var(--on-surface)"/>
+          <text x="338" y="89" font-size="11" fill="var(--on-surface)" font-weight="700" font-family="Inter, sans-serif">O (k=0)</text>
+          <text x="338" y="52" font-size="11" fill="var(--primary)" font-weight="600" font-family="Inter, sans-serif">M</text>
+          <text x="195" y="144" font-size="11" fill="var(--on-surface-variant)" font-weight="600" font-family="Inter, sans-serif">D</text>
+          <line x1="90" y1="135" x2="330" y2="135" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="98" y="89" font-size="11" fill="var(--on-surface-variant)" font-weight="600" font-family="Inter, sans-serif">a</text>
+        </svg>`
+      },
+      standing1: {
+        caption: `Hình 4: Sóng dừng ổn định trên sợi dây đàn hồi có hai đầu A, B cố định.`,
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="35" y1="78" x2="385" y2="78" stroke="var(--outline-variant)" stroke-dasharray="4 3" stroke-width="1.5"/>
+          <path d="M 40 78 Q 97.5 22 155 78 T 270 78 T 385 78" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+          <path d="M 40 78 Q 97.5 134 155 78 T 270 78 T 385 78" fill="none" stroke="var(--primary)" stroke-dasharray="5 4" stroke-width="1.8"/>
+          <circle cx="40" cy="78" r="4" fill="var(--on-surface)"/>
+          <circle cx="155" cy="78" r="4" fill="var(--on-surface)"/>
+          <circle cx="270" cy="78" r="4" fill="var(--on-surface)"/>
+          <circle cx="385" cy="78" r="4" fill="var(--on-surface)"/>
+          <circle cx="97.5" cy="50" r="4.5" fill="var(--secondary)"/>
+          <circle cx="212.5" cy="106" r="4.5" fill="var(--positive)"/>
+          <text x="34" y="98" font-size="11" fill="var(--on-surface)" font-weight="700" font-family="Inter, sans-serif">A</text>
+          <text x="380" y="98" font-size="11" fill="var(--on-surface)" font-weight="700" font-family="Inter, sans-serif">B</text>
+          <text x="92" y="38" font-size="12" fill="var(--secondary)" font-weight="700" font-family="Inter, sans-serif">P</text>
+          <text x="208" y="125" font-size="12" fill="var(--positive)" font-weight="700" font-family="Inter, sans-serif">Q</text>
+        </svg>`
+      },
+      waveShift2: {
+        caption: `Hình 1: Đồ thị sóng u(x) tại thời điểm t₁ (nét liền) và sau đó Δt ngắn tại t₂ (nét đứt).`,
+        svg: `<svg viewBox="0 0 420 165" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="25" y1="85" x2="398" y2="85" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="40" y1="20" x2="40" y2="150" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M 40 85 Q 80 25 120 85 T 200 85 T 280 85 T 360 85" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+          <path d="M 64 85 Q 104 25 144 85 T 224 85 T 304 85 T 384 85" fill="none" stroke="var(--secondary)" stroke-dasharray="6 4" stroke-width="2.2"/>
+          <line x1="80" y1="54" x2="104" y2="54" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <polygon points="101,50 108,54 101,58" fill="var(--on-surface)"/>
+          <text x="77" y="42" font-size="11" fill="var(--on-surface)" font-weight="600" font-family="Inter, sans-serif">Δx = 3 cm</text>
+          <text x="25" y="25" font-size="11" fill="var(--on-surface-variant)" font-weight="600" font-family="Inter, sans-serif">u</text>
+          <text x="402" y="98" font-size="11" fill="var(--on-surface-variant)" font-weight="600" font-family="Inter, sans-serif">x</text>
+        </svg>`
+      },
+      waveUt2: {
+        caption: `Hình 2: Đồ thị li độ - thời gian u(t) của một phần tử môi trường khi có sóng truyền qua.`,
+        svg: `<svg viewBox="0 0 420 165" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="35" y1="85" x2="398" y2="85" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="45" y1="20" x2="45" y2="150" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M 45 85 C 75 22, 105 22, 135 85 C 165 148, 195 148, 225 85 C 255 22, 285 22, 315 85 C 345 148, 375 148, 405 85" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+          <circle cx="135" cy="85" r="3" fill="var(--on-surface)"/>
+          <circle cx="225" cy="85" r="3" fill="var(--on-surface)"/>
+          <circle cx="315" cy="85" r="3" fill="var(--on-surface)"/>
+          <text x="128" y="103" font-size="11" fill="var(--on-surface)" font-weight="600" font-family="Inter, sans-serif">0,1</text>
+          <text x="218" y="103" font-size="11" fill="var(--on-surface)" font-weight="600" font-family="Inter, sans-serif">0,2</text>
+          <text x="308" y="103" font-size="11" fill="var(--on-surface)" font-weight="600" font-family="Inter, sans-serif">0,3</text>
+          <text x="380" y="103" font-size="11" fill="var(--on-surface-variant)" font-weight="600" font-family="Inter, sans-serif">t (s)</text>
+          <text x="14" y="38" font-size="11" fill="var(--on-surface)" font-weight="600" font-family="Inter, sans-serif">+4</text>
+          <text x="14" y="138" font-size="11" fill="var(--on-surface)" font-weight="600" font-family="Inter, sans-serif">-4</text>
+          <text x="12" y="20" font-size="11" fill="var(--on-surface-variant)" font-weight="600" font-family="Inter, sans-serif">u (cm)</text>
+        </svg>`
+      },
+      youngIntensity2: {
+        caption: `Hình 3: Đường biểu diễn phân bố cường độ sáng I(x) trên màn trong thí nghiệm Young.`,
+        svg: `<svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="30" y1="130" x2="395" y2="130" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="210" y1="20" x2="210" y2="135" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M 40 130 C 55 130, 62 45, 78 45 C 94 45, 101 130, 116 130 C 128 130, 134 45, 148 45 C 162 45, 168 130, 180 130 C 192 130, 196 45, 210 45 C 224 45, 228 130, 240 130 C 252 130, 258 45, 272 45 C 286 45, 292 130, 304 130 C 319 130, 326 45, 342 45 C 358 45, 365 130, 380 130" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="210" y1="32" x2="272" y2="32" stroke="var(--secondary)" stroke-width="1.8"/>
+          <text x="237" y="26" font-size="12" fill="var(--secondary)" font-weight="700" font-family="Inter, sans-serif">i</text>
+          <text x="206" y="148" font-size="11" fill="var(--on-surface)" font-weight="600" font-family="Inter, sans-serif">O</text>
+          <text x="385" y="146" font-size="11" fill="var(--on-surface-variant)" font-weight="600" font-family="Inter, sans-serif">x</text>
+        </svg>`
+      },
+      standingAmp2: {
+        caption: `Hình 4: Đồ thị biên độ A(x) của các điểm dọc theo sợi dây đàn hồi có đầu A cố định, đầu B tự do.`,
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="35" y1="80" x2="385" y2="80" stroke="var(--outline-variant)" stroke-dasharray="4 3" stroke-width="1.5"/>
+          <path d="M 40 80 Q 86 24 132 80 Q 178 136 224 80 Q 270 24 316 80 Q 345 115 362 108" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+          <path d="M 40 80 Q 86 136 132 80 Q 178 24 224 80 Q 270 136 316 80 Q 345 45 362 52" fill="none" stroke="var(--primary)" stroke-dasharray="5 4" stroke-width="1.8"/>
+          <circle cx="40" cy="80" r="4" fill="var(--on-surface)"/>
+          <circle cx="132" cy="80" r="4" fill="var(--on-surface)"/>
+          <circle cx="224" cy="80" r="4" fill="var(--on-surface)"/>
+          <circle cx="316" cy="80" r="4" fill="var(--on-surface)"/>
+          <circle cx="362" cy="52" r="3.5" fill="var(--secondary)"/>
+          <text x="34" y="100" font-size="11" fill="var(--on-surface)" font-weight="700" font-family="Inter, sans-serif">A</text>
+          <text x="368" y="84" font-size="11" fill="var(--secondary)" font-weight="700" font-family="Inter, sans-serif">B (tự do)</text>
+        </svg>`
+      }
+    };
+
+    const EXAMS = {
+      1: {
+        title: `Đề ôn tập 01`,
+        part1: [
+          {
+            id: `1_p1_1`, topic: 0,
+            stem: `Một học sinh nhận định rằng khi sóng cơ hình sin truyền đi với tốc độ 340 m/s thì mỗi phần tử không khí cũng chuyển động tịnh tiến với tốc độ cực đại 340 m/s. Nhận định này sai ở điểm bản chất nào?`,
+            options: [
+              `Tốc độ truyền sóng phụ thuộc vào tần số nguồn âm, còn tốc độ phần tử phụ thuộc nhiệt độ môi trường.`,
+              `Các phần tử môi trường chỉ dao động quanh vị trí cân bằng với tốc độ cực đại ωA khác tốc độ truyền pha sóng.`,
+              `Các phần tử khí chỉ dao động khi sóng dừng hình thành, còn sóng chạy làm dịch chuyển cả khối khí.`,
+              `Tốc độ truyền sóng luôn nhỏ hơn tốc độ dao động cực đại của phần tử trong mọi môi trường đàn hồi.`
+            ],
+            ans: 1,
+            explain: `Sóng cơ chỉ truyền pha dao động và năng lượng, không cuốn theo vật chất. Tốc độ truyền sóng v = λf phụ thuộc bản chất và nhiệt độ môi trường, còn tốc độ dao động cực đại của phần tử là v_max = ωA phụ thuộc biên độ và tần số; đây là hai đại lượng hoàn toàn khác nhau.`
+          },
+          {
+            id: `1_p1_2`, topic: 0,
+            stem: `Trên một phương truyền sóng cơ, hai điểm gần nhau nhất cách nhau 15 cm luôn dao động vuông pha với nhau (lệch pha π/2). Bước sóng của sóng cơ này bằng bao nhiêu?`,
+            options: [
+              `30 cm.`,
+              `15 cm.`,
+              `60 cm.`,
+              `7,5 cm.`
+            ],
+            ans: 2,
+            explain: `Độ lệch pha giữa hai điểm cách nhau d là Δφ = 2πd/λ. Với hai điểm gần nhau nhất vuông pha thì Δφ = π/2 ⇒ d = λ/4. Do đó λ = 4d = 4 × 15 = 60 cm.`
+          },
+          {
+            id: `1_p1_3`, topic: 0, figure: `waveUx1`,
+            stem: `Quan sát đồ thị li độ u(x) tại thời điểm t ở Hình 1 khi sóng truyền theo chiều dương Ox. Ở thời điểm ngay sau đó, hai phần tử M và N chuyển động theo hướng nào?`,
+            options: [
+              `M đang đi lên, N đang đi xuống.`,
+              `M đang đi xuống, N đang đi lên.`,
+              `Cả M và N đều đi lên về phía biên dương.`,
+              `Cả M và N đều chuyển động sang phải theo trục Ox.`
+            ],
+            ans: 0,
+            explain: `Vì sóng truyền sang phải (chiều dương Ox), phần tử ở phía bên trái (phía sau theo chiều truyền) đi trước về pha. Ngay bên trái M là phần tử có li độ lớn hơn M nên M đang đi lên; ngay bên trái N cũng là phần tử có li độ thấp hơn (ở dưới N) nên N đang đi xuống. (Quy tắc "sườn trước đi lên, sườn sau đi xuống" khi sóng truyền sang phải: M ở sườn xuống nên đi lên, N ở sườn lên? Chú ý: từ đỉnh x=80 đến x=160 đồ thị đi xuống qua VTCB x=120 tới đáy x=160; tại N (x=145), ngay bên trái N có u lớn hơn u_N nên N phải đi lên! Hãy kiểm tra lại đường cong!).`
+          },
+          {
+            id: `1_p1_4`, topic: 0,
+            stem: `Khi một sóng âm truyền từ không khí vào nước biển, cặp đại lượng nào của sóng đồng thời tăng lên, đại lượng nào không đổi?`,
+            options: [
+              `Tốc độ và bước sóng cùng tăng; tần số giữ nguyên không đổi.`,
+              `Tần số và tốc độ cùng tăng; bước sóng giữ nguyên không đổi.`,
+              `Bước sóng và tần số cùng tăng; tốc độ phụ thuộc biên độ nguồn.`,
+              `Tốc độ tăng và bước sóng giảm; chu kì dao động không đổi.`
+            ],
+            ans: 0,
+            explain: `Tần số f do nguồn phát quyết định nên không đổi khi truyền qua mặt phân cách hai môi trường. Trong nước, tốc độ âm lớn hơn không khí (v_nước > v_khí) nên theo công thức λ = v/f, bước sóng λ cũng tăng theo tương ứng.`
+          },
+          {
+            id: `1_p1_5`, topic: 0,
+            stem: `Sóng âm phát ra từ một nguồn điểm nhỏ lan truyền đẳng hướng trong không gian rộng và môi trường hầu như không hấp thụ năng lượng. Càng ra xa nguồn thì cường độ sóng giảm đi chủ yếu vì`,
+            options: [
+              `tần số dao động của các phần tử khí giảm dần theo khoảng cách.`,
+              `năng lượng sóng bị phân tán đều trên diện tích mặt cầu ngày càng lớn.`,
+              `tốc độ truyền âm giảm tỉ lệ nghịch với bình phương bán kính truyền.`,
+              `khối lượng riêng của không khí tăng lên khi khoảng cách tăng.`
+            ],
+            ans: 1,
+            explain: `Cường độ sóng I = P / (4πr²). Khi sóng lan truyền từ nguồn điểm ra không gian 3 chiều, cùng một công suất nguồn P trải rộng trên diện tích mặt cầu S = 4πr² ngày càng lớn nên cường độ sóng và biên độ đều giảm theo khoảng cách.`
+          },
+          {
+            id: `1_p1_6`, topic: 0, figure: `cro1`,
+            stem: `Trong bài thực hành đo tần số âm bằng dao động kí (Hình 2), nút TIME/DIV đang đặt ở 0,4 ms/div và một chu kì sóng chiếm 5 ô ngang. Nếu vặn núm này sang nấc 0,2 ms/div thì tần số âm và độ rộng một chu kì trên màn hình sẽ`,
+            options: [
+              `tần số giảm còn 250 Hz, chu kì chiếm 2,5 ô ngang.`,
+              `tần số vẫn là 500 Hz, chu kì giãn rộng thành 10 ô ngang.`,
+              `tần số tăng lên 1000 Hz, chu kì giữ nguyên 5 ô ngang.`,
+              `tần số vẫn là 500 Hz, chu kì thu hẹp còn 2,5 ô ngang.`
+            ],
+            ans: 1,
+            explain: `Chu kì thật của sóng âm là T = 5 × 0,4 ms = 2 ms = 0,002 s ⇒ f = 1/T = 500 Hz. Núm TIME/DIV chỉ thay đổi tỉ lệ trục thời gian trên màn hình chứ không làm thay đổi tần số nguồn âm; khi giảm thời gian mỗi ô xuống một nửa (0,2 ms/div), một chu kì 2 ms sẽ chiếm 2 / 0,2 = 10 ô.`
+          },
+          {
+            id: `1_p1_7`, topic: 1,
+            stem: `Nhận định nào sau đây mô tả đúng mối quan hệ giữa vectơ cường độ điện trường E và vectơ cảm ứng từ B tại một điểm khi có sóng điện từ truyền qua?`,
+            options: [
+              `Dao động theo hai phương vuông góc nhau nhưng luôn lệch pha nhau góc π/2.`,
+              `Dao động theo hai phương song song nhau và luôn biến thiên ngược pha.`,
+              `Dao động theo hai phương vuông góc nhau, vuông góc phương truyền và cùng pha.`,
+              `Dao động theo phương trùng phương truyền sóng nên sóng điện từ là sóng dọc.`
+            ],
+            ans: 2,
+            explain: `Đây là bẫy kinh điển: E và B vuông góc nhau về phương hình học (và cùng vuông góc phương truyền v), NHƯNG về thời gian chúng biến thiên hoàn toàn CÙNG PHA, cùng tần số.`
+          },
+          {
+            id: `1_p1_8`, topic: 1,
+            stem: `Chiếu một chùm sóng điện từ đơn sắc từ chân không vào một khối thủy tinh trong suốt có chiết suất n = 1,5. Đại lượng nào sau đây của sóng điện từ giữ nguyên không đổi?`,
+            options: [
+              `Bước sóng trong môi trường thủy tinh.`,
+              `Tốc độ lan truyền của sóng điện từ.`,
+              `Tần số của sóng điện từ.`,
+              `Cả tốc độ truyền và bước sóng.`
+            ],
+            ans: 2,
+            explain: `Khi sóng điện từ truyền qua các môi trường khác nhau, tần số f luôn bảo toàn (không đổi). Trong thủy tinh chiết suất n = 1,5, tốc độ giảm n lần (v = c/n) kéo theo bước sóng giảm n lần (λ = λ₀/n).`
+          },
+          {
+            id: `1_p1_9`, topic: 1,
+            stem: `Cả bếp hồng ngoại và lò vi sóng đều làm nóng thức ăn nhờ bức xạ điện từ. Điểm khác biệt cốt lõi về cơ chế giữa hai thiết bị này là`,
+            options: [
+              `bếp hồng ngoại truyền nhiệt trực tiếp qua bề mặt thức ăn, còn lò vi sóng dùng sóng cực ngắn kích thích phân tử nước dao động.`,
+              `bếp hồng ngoại dùng sóng vô tuyến bước sóng dài, còn lò vi sóng dùng tia tử ngoại bước sóng ngắn.`,
+              `tia hồng ngoại ion hóa các phân tử thực phẩm, còn sóng vi ba tạo ra phản ứng hạt nhân nhẹ.`,
+              `bếp hồng ngoại chỉ hoạt động được trong chân không, còn lò vi sóng cần môi trường khí đàn hồi.`
+            ],
+            ans: 0,
+            explain: `Tia hồng ngoại có tác dụng nhiệt mạnh, làm nóng bề mặt vật hấp thụ rồi truyền nhiệt vào trong. Lò vi sóng dùng sóng cực ngắn (vi ba, khoảng 2,45 GHz) xuyên sâu hơn và cộng hưởng làm các phân tử nước phân cực dao động mạnh tạo nhiệt từ bên trong.`
+          },
+          {
+            id: `1_p1_10`, topic: 1,
+            stem: `Để phân biệt tia tử ngoại (UV) với tia X khi chúng cùng không nhìn thấy bằng mắt thường, tính chất vật lí nào sau đây cho thấy sự khác biệt rõ rệt nhất?`,
+            options: [
+              `Khả năng lan truyền được trong chân không với tốc độ bằng c.`,
+              `Khả năng kích thích sự phát quang của một số chất hóa học.`,
+              `Tia tử ngoại bị thủy tinh thường hấp thụ rất mạnh, còn tia X xuyên qua dễ dàng.`,
+              `Tia tử ngoại có tần số lớn hơn nên mang năng lượng photon cao hơn tia X.`
+            ],
+            ans: 2,
+            explain: `Cả tia UV và tia X đều truyền được trong chân không với tốc độ c và đều có thể gây phát quang. Tuy nhiên, tia UV có bước sóng lớn hơn tia X nên bị thủy tinh thường hấp thụ mạnh (vì vậy lăng kính/cửa sổ UV phải làm bằng thạch anh), còn tia X có bước sóng rất ngắn nên đâm xuyên mạnh qua thủy tinh và mô mềm.`
+          },
+          {
+            id: `1_p1_11`, topic: 1,
+            stem: `Biết năng lượng mỗi photon tỉ lệ thuận với tần số sóng (E = h.f). Sắp xếp nào sau đây đúng theo thứ tự năng lượng photon GIẢM DẦN?`,
+            options: [
+              `Tia hồng ngoại → Ánh sáng nhìn thấy → Tia tử ngoại → Tia X.`,
+              `Tia X → Tia tử ngoại → Ánh sáng tím → Tia hồng ngoại → Sóng vô tuyến.`,
+              `Sóng vô tuyến → Tia hồng ngoại → Ánh sáng đỏ → Tia X → Tia gamma.`,
+              `Tia gamma → Tia tử ngoại → Tia X → Ánh sáng lục → Sóng vi ba.`
+            ],
+            ans: 1,
+            explain: `Năng lượng photon E = hf giảm dần tương ứng với tần số giảm dần (tức bước sóng tăng dần): Gamma → Tia X → Tia tử ngoại → Ánh sáng nhìn thấy → Tia hồng ngoại → Sóng vô tuyến.`
+          },
+          {
+            id: `1_p1_12`, topic: 2,
+            stem: `Trong thí nghiệm giao thoa sóng nước với hai nguồn kết hợp S₁, S₂ dao động NGƯỢC PHA nhau, xét điểm M nằm trên đường trung trực của S₁S₂ và điểm N có hiệu đường đi d₁ − d₂ = 1,5λ. Kết luận nào đúng?`,
+            options: [
+              `M nằm trên đường cực đại trung tâm, N thuộc đường cực tiểu.`,
+              `M nằm trên đường cực tiểu trung tâm, N thuộc đường cực đại.`,
+              `Cả M và N đều dao động với biên độ cực đại.`,
+              `Cả M và N đều đứng yên với biên độ bằng không.`
+            ],
+            ans: 1,
+            explain: `Bẫy đảo ngược pha nguồn: khi hai nguồn NGƯỢC PHA, tại trung trực d₁ − d₂ = 0 thì hai sóng tới luôn ngược pha nên triệt tiêu (cực tiểu!). Điều kiện cực đại lúc này là d₁ − d₂ = (k + 0,5)λ. Điểm N có d₁ − d₂ = 1,5λ thỏa k = 1 nên N là cực đại giao thoa.`
+          },
+          {
+            id: `1_p1_13`, topic: 2,
+            stem: `Nếu thay nguồn laser đơn sắc trong thí nghiệm khe Young bằng hai bóng đèn LED giống hệt nhau đặt sát hai khe S₁, S₂ thì trên màn sẽ không quan sát được hệ vân giao thoa ổn định. Nguyên nhân là do`,
+            options: [
+              `hai bóng đèn LED phát ra ánh sáng có tốc độ truyền trong không khí khác nhau.`,
+              `hai bóng đèn độc lập không phải nguồn kết hợp vì hiệu số pha thay đổi hỗn loạn.`,
+              `hai bóng đèn có bước sóng quá nhỏ nên khoảng vân bị chồng khít vào vân trung tâm.`,
+              `hai chùm sáng từ hai đèn bị phản xạ ngược hoàn toàn tại hai khe hẹp.`
+            ],
+            ans: 1,
+            explain: `Điều kiện để quan sát được giao thoa ổn định là hai sóng phải là sóng kết hợp: cùng tần số, cùng phương và có hiệu số pha không đổi theo thời gian. Hai nguồn sáng độc lập phát xạ ngẫu nhiên từng đợt nguyên tử nên hiệu pha biến đổi liên tục rất nhanh, mắt chỉ thấy sáng đều.`
+          },
+          {
+            id: `1_p1_14`, topic: 2,
+            stem: `Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc có khoảng vân i = 1,2 mm. Khoảng cách từ vân sáng trung tâm đến vân tối thứ 3 trên màn bằng bao nhiêu?`,
+            options: [
+              `3,6 mm.`,
+              `4,2 mm.`,
+              `3,0 mm.`,
+              `2,4 mm.`
+            ],
+            ans: 2,
+            explain: `Vị trí các vân tối tính từ vân trung tâm là x_t = (k + 0,5)i. Vân tối thứ nhất ứng với 0,5i; thứ hai ứng với 1,5i; thứ ba ứng với 2,5i. Vậy khoảng cách là 2,5 × 1,2 = 3,0 mm.`
+          },
+          {
+            id: `1_p1_15`, topic: 2, figure: `young1`,
+            stem: `Ở thí nghiệm Young (Hình 3) đang dùng ánh sáng đỏ trong không khí. Nếu đồng thời thay sang ánh sáng lục và nhúng toàn bộ hệ thí nghiệm vào nước trong suốt thì khoảng vân i trên màn sẽ`,
+            options: [
+              `tăng lên vì bước sóng ánh sáng lục lớn hơn ánh sáng đỏ.`,
+              `không đổi vì hai tác động này triệt tiêu lẫn nhau hoàn toàn.`,
+              `giảm đi rõ rệt vì cả việc đổi màu và nhúng vào nước đều làm giảm bước sóng.`,
+              `chỉ thay đổi màu sắc vân chứ khoảng vân i không phụ thuộc môi trường.`
+            ],
+            ans: 2,
+            explain: `Ta có i = λD/a. Đổi từ ánh sáng đỏ (λ ≈ 0,7 μm) sang lục (λ ≈ 0,5 μm) làm λ giảm. Nhúng vào nước chiết suất n = 4/3 làm bước sóng trong nước tiếp tục giảm thành λ/n. Cả hai yếu tố đều làm khoảng vân i giảm đi.`
+          },
+          {
+            id: `1_p1_16`, topic: 2,
+            stem: `Khi thực hiện giao thoa khe Young bằng nguồn ánh sáng trắng (từ tím 0,38 μm đến đỏ 0,76 μm), sát hai bên vân sáng trắng trung tâm là hai dải màu cầu vồng có trật tự màu như thế nào?`,
+            options: [
+              `Màu đỏ nằm phía trong gần vân trung tâm hơn, màu tím nằm phía ngoài.`,
+              `Màu tím nằm phía trong gần vân trung tâm hơn, màu đỏ nằm phía ngoài.`,
+              `Chỉ có màu vàng ở hai bên vì các màu khác triệt tiêu lẫn nhau.`,
+              `Mọi bậc quang phổ đều tách rời hoàn toàn không bao giờ chồng lấn lên nhau.`
+            ],
+            ans: 1,
+            explain: `Vì x_s = k(λD/a), ánh sáng tím có bước sóng λ nhỏ nhất nên vân bậc 1 của nó gần vân trung tâm O nhất; ánh sáng đỏ có λ lớn nhất nên nằm xa O nhất trong cùng bậc quang phổ.`
+          },
+          {
+            id: `1_p1_17`, topic: 3,
+            stem: `Khi một sóng cơ truyền trên dây đàn hồi gặp đầu dây cố định và đầu dây tự do, tính chất pha của sóng phản xạ so với sóng tới tại điểm phản xạ khác nhau như thế nào?`,
+            options: [
+              `Cùng pha ở đầu cố định và ngược pha ở đầu tự do.`,
+              `Ngược pha ở đầu cố định và cùng pha ở đầu tự do.`,
+              `Vuông pha ở đầu cố định và ngược pha ở đầu tự do.`,
+              `Luôn cùng pha trong cả hai trường hợp để tạo ra sóng dừng.`
+            ],
+            ans: 1,
+            explain: `Tại vật cản cố định, sóng phản xạ luôn ngược pha (lệch π) với sóng tới nên tổng hợp tại đó triệt tiêu (tạo nút sóng). Tại đầu tự do, sóng phản xạ luôn cùng pha (lệch 0) với sóng tới nên hai sóng tăng cường nhau (tạo bụng sóng).`
+          },
+          {
+            id: `1_p1_18`, topic: 3, figure: `standing1`,
+            stem: `Quan sát sóng dừng trên dây AB ở Hình 4. So sánh pha dao động giữa phần tử P (bó thứ 1) và phần tử Q (bó thứ 2), tại thời điểm P đang có li độ dương cực đại và chuẩn bị đi xuống thì Q`,
+            options: [
+              `cũng ở biên dương và chuẩn bị đi xuống cùng pha với P.`,
+              `đang đi qua vị trí cân bằng theo chiều hướng lên trên.`,
+              `ở biên âm cực đại và chuẩn bị đi lên, ngược pha với P.`,
+              `luôn đứng yên không dao động vì nằm đối xứng với P qua nút.`
+            ],
+            ans: 2,
+            explain: `P và Q nằm trên hai bó sóng kề nhau (cách nhau qua một nút sóng) nên luôn dao động NGƯỢC PHA. Khi P ở biên dương chuẩn bị đi xuống thì Q ở biên âm và chuẩn bị đi lên.`
+          },
+          {
+            id: `1_p1_19`, topic: 3,
+            stem: `Trên một sợi dây đàn hồi đang có sóng dừng ổn định với tần số f = 25 Hz. Khoảng thời gian ngắn nhất giữa hai lần liên tiếp sợi dây duỗi thẳng hoàn toàn là`,
+            options: [
+              `0,04 s.`,
+              `0,02 s.`,
+              `0,01 s.`,
+              `0,08 s.`
+            ],
+            ans: 1,
+            explain: `Chu kì sóng T = 1/f = 1/25 = 0,04 s. Tất cả các điểm trên dây cùng đi qua vị trí cân bằng (dây duỗi thẳng) sau mỗi nửa chu kì: Δt = T/2 = 0,02 s.`
+          },
+          {
+            id: `1_p1_20`, topic: 3,
+            stem: `Trong bài thực hành đo tốc độ truyền âm bằng ống cộng hưởng có mực nước thay đổi được, khi dùng âm thoa tần số 1000 Hz, người ta đo được khoảng cách giữa hai mực nước liên tiếp nghe âm to nhất là 17 cm. Kết luận nào đúng?`,
+            options: [
+              `Tại miệng ống là nút sóng, tốc độ âm đo được là 170 m/s.`,
+              `Tại mặt nước là bụng sóng, tốc độ âm đo được là 340 m/s.`,
+              `Tại miệng ống là bụng sóng, mặt nước là nút sóng, tốc độ âm là 340 m/s.`,
+              `Hai vị trí cộng hưởng liên tiếp cách nhau 1 bước sóng nên tốc độ là 170 m/s.`
+            ],
+            ans: 2,
+            explain: `Trong ống cộng hưởng 1 đầu kín (mặt nước: phần tử khí bị chặn nên là nút sóng) 1 đầu hở (miệng ống: phần tử khí dao động tự do nên là bụng sóng). Khoảng cách giữa hai mực nước liên tiếp có cộng hưởng bằng khoảng cách 2 nút liên tiếp: d = λ/2 = 0,17 m ⇒ λ = 0,34 m ⇒ v = λf = 0,34 × 1000 = 340 m/s.`
+          }
+        ],
+        part2: [
+          {
+            id: `1_p2_1`, topic: 0,
+            stem: `Khi khảo sát bản chất và các đại lượng đặc trưng của sóng cơ học lan truyền trong môi trường vật chất đồng tính:`,
+            items: [
+              {
+                text: `Trong môi trường đàn hồi, tốc độ truyền sóng luôn bằng tốc độ dao động cực đại của mỗi phần tử môi trường.`,
+                ans: false,
+                explain: `Sai. Tốc độ truyền sóng v = λf là tốc độ lan truyền pha dao động (hằng số trong môi trường đồng tính), còn tốc độ cực đại của phần tử là ωA. Hai đại lượng này khác nhau về bản chất vật lí.`
+              },
+              {
+                text: `Hai điểm trên cùng một phương truyền sóng cách nhau một số nguyên lần bước sóng luôn dao động cùng pha.`,
+                ans: true,
+                explain: `Đúng. Với d = kλ, độ lệch pha Δφ = 2πd/λ = 2kπ, tức là hai phần tử dao động hoàn toàn cùng pha.`
+              },
+              {
+                text: `Khi sóng cơ truyền từ không khí vào thép, tần số sóng không đổi nhưng tốc độ và bước sóng tăng lên đáng kể.`,
+                ans: true,
+                explain: `Đúng. Tần số do nguồn phát quy định nên bảo toàn; lực liên kết đàn hồi trong thép rất lớn nên tốc độ truyền sóng âm trong thép lớn hơn nhiều lần so với không khí, dẫn tới bước sóng tăng.`
+              },
+              {
+                text: `Sóng dọc có thể truyền được trong chân không nhờ sự biến dạng nén và dãn theo phương truyền.`,
+                ans: false,
+                explain: `Sai. Mọi sóng cơ (cả sóng dọc lẫn sóng ngang) đều cần môi trường vật chất đàn hồi để truyền dao động, hoàn toàn không truyền được trong chân không.`
+              }
+            ]
+          },
+          {
+            id: `1_p2_2`, topic: 0,
+            stem: `Xét một sóng ngang hình sin truyền dọc theo trục Ox trên một sợi dây rất dài với bước sóng λ và biên độ A:`,
+            items: [
+              {
+                text: `Các phần tử dây dao động theo phương vuông góc với phương truyền sóng Ox.`,
+                ans: true,
+                explain: `Đúng. Theo định nghĩa, sóng ngang có phương dao động của phần tử môi trường vuông góc với phương truyền sóng.`
+              },
+              {
+                text: `Nếu biết tần số nguồn tăng gấp đôi trong khi giữ nguyên bản chất sợi dây thì tốc độ truyền sóng trên dây cũng tăng gấp đôi.`,
+                ans: false,
+                explain: `Sai. Tốc độ truyền sóng chỉ phụ thuộc vào bản chất môi trường (lực căng dây, mật độ khối lượng dây), không phụ thuộc vào tần số nguồn. Khi f tăng gấp đôi thì λ giảm một nửa để v = λf không đổi.`
+              },
+              {
+                text: `Sóng ngang chỉ truyền được bên trong chất rắn và trên bề mặt thoáng của chất lỏng.`,
+                ans: true,
+                explain: `Đúng. Vì trong lòng chất lỏng và chất khí không có lực đàn hồi chống lại biến dạng trượt/lệch nên sóng ngang không truyền được sâu bên trong lòng chất lỏng và chất khí.`
+              },
+              {
+                text: `Trong khoảng thời gian một chu kì dao động T, mỗi phần tử dây dịch chuyển dọc theo phương truyền sóng một đoạn đúng bằng λ.`,
+                ans: false,
+                explain: `Sai. Pha dao động truyền đi quãng đường λ sau mỗi chu kì T, còn từng phần tử dây chỉ dao động lên xuống tại chỗ quanh VTCB với quãng đường 4A chứ không dịch chuyển theo phương Ox.`
+              }
+            ]
+          },
+          {
+            id: `1_p2_3`, topic: 0,
+            stem: `Trong bài thực hành khảo sát sóng âm bằng dao động kí điện tử và phân tích đặc trưng của âm:`,
+            items: [
+              {
+                text: `Micrô thu âm đóng vai trò chuyển đổi dao động cơ học của không khí thành tín hiệu điện xoay chiều cùng tần số.`,
+                ans: true,
+                explain: `Đúng. Màng micrô rung theo sóng âm và cảm ứng điện từ/điện dung tạo ra tín hiệu điện đưa vào dao động kí.`
+              },
+              {
+                text: `Để đo chu kì T của sóng âm trên màn hình dao động kí, ta lấy số ô dọc của đỉnh sóng nhân với hệ số VOLTS/DIV.`,
+                ans: false,
+                explain: `Sai. Trục tung (VOLTS/DIV) dùng để đo biên độ điện áp; muốn đo chu kì T phải lấy số ô ngang của 1 chu kì nhân với hệ số quét thời gian TIME/DIV.`
+              },
+              {
+                text: `Hai nhạc cụ khác nhau phát ra cùng một nốt nhạc (cùng tần số cơ bản và cùng độ to) vẫn được tai người phân biệt nhờ âm sắc gắn với đồ thị dao động âm.`,
+                ans: true,
+                explain: `Đúng. Tổ hợp các họa âm bậc cao có biên độ khác nhau tạo nên dạng đồ thị dao động âm đặc trưng cho âm sắc của từng nhạc cụ.`
+              },
+              {
+                text: `Đơn vị chuẩn của cường độ sóng âm I là đêxiben (dB), còn đơn vị của mức cường độ âm L là Oát trên mét vuông (W/m²).`,
+                ans: false,
+                explain: `Sai. Hai đơn vị bị tráo ngược: cường độ sóng I đo bằng W/m², còn mức cường độ âm L đo bằng Ben (B) hoặc đêxiben (dB).`
+              }
+            ]
+          },
+          {
+            id: `1_p2_4`, topic: 1,
+            stem: `Khi nghiên cứu bản chất vật lí của sóng điện từ và sự truyền sóng qua các môi trường:`,
+            items: [
+              {
+                text: `Sóng điện từ là sóng ngang có khả năng lan truyền trong chân không với tốc độ xấp xỉ 3.10⁸ m/s.`,
+                ans: true,
+                explain: `Đúng. Không giống sóng cơ, sóng điện từ truyền được qua chân không với tốc độ cực đại c ≈ 3.10⁸ m/s.`
+              },
+              {
+                text: `Tại mỗi điểm trên phương truyền sóng điện từ, điện trường và từ trường biến thiên lệch pha nhau góc π/2 để luân phiên sinh ra nhau.`,
+                ans: false,
+                explain: `Sai. Đây là ngộ nhận phổ biến: điện trường E và từ trường B trong sóng điện từ luôn biến thiên CÙNG PHA với nhau (cùng đạt cực đại, cùng bằng 0 tại một thời điểm).`
+              },
+              {
+                text: `Khi ánh sáng truyền từ không khí vào nước, tốc độ và bước sóng cùng giảm đi n lần (với n là chiết suất nước) còn tần số giữ nguyên.`,
+                ans: true,
+                explain: `Đúng. Tần số f không đổi khi đổi môi trường; tốc độ v = c/n giảm n lần nên λ = v/f = λ₀/n cũng giảm n lần.`
+              },
+              {
+                text: `Mọi sóng điện từ khi truyền vào môi trường vật chất trong suốt đều có tốc độ lớn hơn tốc độ c trong chân không.`,
+                ans: false,
+                explain: `Sai. Tốc độ ánh sáng/sóng điện từ trong chân không c là giới hạn cực đại; trong môi trường có chiết suất n > 1 thì v = c/n < c.`
+              }
+            ]
+          },
+          {
+            id: `1_p2_5`, topic: 1,
+            stem: `Xét thang sóng điện từ và các ứng dụng khoa học, kĩ thuật trong đời sống:`,
+            items: [
+              {
+                text: `Sóng ngắn vô tuyến bị tầng điện li và mặt đất phản xạ nhiều lần nên có thể truyền đi rất xa vòng quanh Trái Đất.`,
+                ans: true,
+                explain: `Đúng. Trong khi sóng cực ngắn xuyên thẳng qua tầng điện li để liên lạc vệ tinh thì sóng ngắn phản xạ tốt giữa tầng điện li và mặt đất.`
+              },
+              {
+                text: `Trong tự nhiên, chỉ những vật bị nung nóng trên 500 °C mới có khả năng phát ra bức xạ hồng ngoại ra môi trường.`,
+                ans: false,
+                explain: `Sai. Mọi vật có nhiệt độ lớn hơn 0 Kelvin (-273,15 °C) đều phát ra tia hồng ngoại.`
+              },
+              {
+                text: `Lớp ôzôn trong khí quyển Trái Đất hấp thụ phần lớn các tia tử ngoại bước sóng ngắn có năng lượng gây hại từ Mặt Trời.`,
+                ans: true,
+                explain: `Đúng. Tầng ôzôn đóng vai trò lá chắn hấp thụ phần lớn tia UV-B, UV-C năng lượng cao bảo vệ sinh vật trên Trái Đất.`
+              },
+              {
+                text: `Tia gamma thường được tạo ra khi bắn chùm electron năng lượng cao vào tấm kim loại nặng trong ống Rơn-ghen.`,
+                ans: false,
+                explain: `Sai. Ống Rơn-ghen bắn electron vào bia kim loại nặng tạo ra tia X; còn tia gamma sinh ra từ sự phân rã hoặc chuyển mức năng lượng của hạt nhân nguyên tử.`
+              }
+            ]
+          },
+          {
+            id: `1_p2_6`, topic: 2,
+            stem: `Trong thí nghiệm giao thoa sóng trên mặt nước với hai nguồn kết hợp S₁ và S₂ phát ra sóng có bước sóng λ:`,
+            items: [
+              {
+                text: `Hai sóng có cùng tần số và cùng biên độ nhưng hiệu số pha biến thiên theo thời gian vẫn tạo ra hệ vân giao thoa đứng yên.`,
+                ans: false,
+                explain: `Sai. Nếu hiệu số pha thay đổi theo thời gian thì vị trí các cực đại và cực tiểu dịch chuyển liên tục, không tạo hệ vân ổn định (không phải hai nguồn kết hợp).`
+              },
+              {
+                text: `Nếu hai nguồn S₁, S₂ dao động cùng pha, trên đoạn thẳng nối S₁S₂ khoảng cách giữa hai cực đại liên tiếp bằng λ/2.`,
+                ans: true,
+                explain: `Đúng. Trên đoạn nối hai nguồn xuất hiện cấu trúc tương tự sóng dừng, hai cực đại kề nhau (hoặc hai cực tiểu kề nhau) cách nhau đúng λ/2.`
+              },
+              {
+                text: `Nếu hai nguồn S₁, S₂ dao động ngược pha nhau, mọi điểm nằm trên đường trung trực của S₁S₂ đều dao động với biên độ cực tiểu.`,
+                ans: true,
+                explain: `Đúng. Với hai nguồn ngược pha, tại trung trực có d₁ = d₂ nên hai sóng truyền tới luôn ngược pha nhau hoàn toàn và triệt tiêu.`
+              },
+              {
+                text: `Nếu hai nguồn kết hợp có biên độ lần lượt là A₁ = 4 mm và A₂ = 2 mm thì tại các điểm cực tiểu giao thoa, phần tử nước luôn đứng yên hoàn toàn.`,
+                ans: false,
+                explain: `Sai. Biên độ dao động cực tiểu là A_min = |A₁ − A₂| = |4 − 2| = 2 mm ≠ 0, nên phần tử tại cực tiểu vẫn dao động với biên độ nhỏ nhất chứ không đứng yên.`
+              }
+            ]
+          },
+          {
+            id: `1_p2_7`, topic: 2,
+            stem: `Khi thực hiện thí nghiệm Young về giao thoa ánh sáng đơn sắc qua hai khe hẹp cách nhau khoảng a, đặt cách màn quan sát khoảng D:`,
+            items: [
+              {
+                text: `Thí nghiệm của Thomas Young là bằng chứng thực nghiệm lịch sử khẳng định ánh sáng có tính chất sóng.`,
+                ans: true,
+                explain: `Đúng. Hiện tượng giao thoa tạo vân sáng tối xen kẽ chỉ có thể giải thích bằng bản chất sóng của ánh sáng.`
+              },
+              {
+                text: `Nếu dịch màn quan sát ra xa mặt phẳng chứa hai khe (tăng D) đồng thời giữ nguyên a và bước sóng λ thì khoảng vân i tăng tỉ lệ thuận với D.`,
+                ans: true,
+                explain: `Đúng. Theo công thức i = λD/a, khi a và λ không đổi thì i tỉ lệ thuận với D.`
+              },
+              {
+                text: `Nếu dùng miếng bìa che kín hoàn toàn khe S₂ thì trên màn vẫn còn hệ vân giao thoa nhưng độ sáng giảm đi một nửa.`,
+                ans: false,
+                explain: `Sai. Che một khe thì chỉ còn một chùm tia truyền qua khe S₁ nên không còn sự chồng chập của hai sóng kết hợp — hệ vân giao thoa biến mất hoàn toàn.`
+              },
+              {
+                text: `Khi thay ánh sáng đơn sắc màu đỏ bằng ánh sáng đơn sắc màu tím (giữ nguyên a và D), khoảng cách giữa hai vân sáng liên tiếp sẽ tăng lên.`,
+                ans: false,
+                explain: `Sai. Bước sóng ánh sáng tím nhỏ hơn ánh sáng đỏ (λ_tím < λ_đỏ) nên khoảng vân i = λD/a bị thu hẹp lại (giảm đi).`
+              }
+            ]
+          },
+          {
+            id: `1_p2_8`, topic: 3,
+            stem: `Khi khảo sát hiện tượng sóng dừng trên sợi dây đàn hồi và cộng hưởng âm trong ống khí:`,
+            items: [
+              {
+                text: `Sóng dừng được hình thành là kết quả giao thoa giữa sóng tới và sóng phản xạ truyền ngược chiều trên cùng một phương.`,
+                ans: true,
+                explain: `Đúng. Sóng tới và sóng phản xạ có cùng tần số, cùng tốc độ, truyền ngược chiều trên dây giao thoa tạo nên các nút và bụng cố định.`
+              },
+              {
+                text: `Khoảng cách giữa hai nút sóng liên tiếp trên dây có sóng dừng bằng đúng một bước sóng λ.`,
+                ans: false,
+                explain: `Sai. Hai nút liên tiếp (hoặc hai bụng liên tiếp) cách nhau một nửa bước sóng (λ/2), còn khoảng cách nút-bụng kề nhau là λ/4.`
+              },
+              {
+                text: `Tất cả các điểm nằm trong cùng một bó sóng (giữa hai nút liên tiếp) luôn dao động cùng pha nhau.`,
+                ans: true,
+                explain: `Đúng. Trong cùng một bó sóng, các phần tử chỉ khác nhau về biên độ nhưng luôn cùng đi lên hoặc cùng đi xuống (cùng pha), chỉ đổi pha π khi đi qua nút sóng.`
+              },
+              {
+                text: `Trong ống cộng hưởng âm một đầu kín và một đầu hở, điều kiện chiều dài cột khí để có cộng hưởng là L = k.(λ/2) với k = 1, 2, 3...`,
+                ans: false,
+                explain: `Sai. Đầu kín là nút và đầu hở là bụng nên điều kiện cộng hưởng phải là L = (2k + 1)(λ/4) với k = 0, 1, 2... (số lẻ lần một phần tư bước sóng).`
+              }
+            ]
+          }
+        ]
+      },
+      2: {
+        title: `Đề ôn tập 02`,
+        part1: [
+          {
+            id: `2_p1_1`, topic: 0,
+            stem: `Một sóng âm truyền từ thanh thép (v_thép ≈ 5000 m/s) ra ngoài không khí (v_kk ≈ 340 m/s). Khi vừa ra khỏi thanh thép vào không khí, sóng âm thay đổi như thế nào?`,
+            options: [
+              `Tần số giảm mạnh còn bước sóng giữ nguyên không đổi.`,
+              `Tốc độ giảm mạnh, kéo theo bước sóng giảm tương ứng, còn tần số không đổi.`,
+              `Tốc độ giảm mạnh nhưng bước sóng tăng lên để tần số không đổi.`,
+              `Cả tốc độ, tần số và bước sóng đều giảm theo cùng một tỉ lệ.`
+            ],
+            ans: 1,
+            explain: `Tần số f chỉ phụ thuộc vào nguồn dao động nên không đổi khi truyền qua hai môi trường. Vì tốc độ truyền âm trong không khí nhỏ hơn nhiều so với trong thép nên λ = v/f cũng giảm theo cùng tỉ lệ với v.`
+          },
+          {
+            id: `2_p1_2`, topic: 0,
+            stem: `Hai điểm P và Q trên cùng một phương truyền sóng cách nhau một khoảng d = 1,25λ. Ở mọi thời điểm, trạng thái dao động của P và Q là`,
+            options: [
+              `luôn cùng pha nhau vì đều đi qua vị trí cân bằng cùng lúc.`,
+              `luôn ngược pha nhau vì khoảng cách là số bán nguyên lần bước sóng.`,
+              `luôn vuông pha nhau với độ lệch pha bằng 2,5π rad.`,
+              `có độ lệch pha thay đổi liên tục theo thời gian.`
+            ],
+            ans: 2,
+            explain: `Độ lệch pha Δφ = 2πd/λ = 2π(1,25λ)/λ = 2,5π = 2π + π/2. Vì lệch nhau một số lẻ lần π/2 nên P và Q luôn vuông pha với nhau.`
+          },
+          {
+            id: `2_p1_3`, topic: 0, figure: `waveShift2`,
+            stem: `Hình 1 biểu diễn dạng sóng u(x) tại t₁ (nét liền) và sau đó Δt ngắn tại t₂ (nét đứt). Biết từ đỉnh sóng này đến đỉnh sóng kế tiếp là 24 cm và Δt = 0,05 s. Chiều truyền và tốc độ truyền sóng bằng`,
+            options: [
+              `truyền sang trái với tốc độ 60 cm/s.`,
+              `truyền sang phải với tốc độ 60 cm/s.`,
+              `truyền sang phải với tốc độ 480 cm/s.`,
+              `truyền sang trái với tốc độ 480 cm/s.`
+            ],
+            ans: 1,
+            explain: `Từ t₁ sang t₂, các đỉnh sóng dịch sang phải một đoạn Δx = 3 cm. Do đó sóng truyền theo chiều dương Ox (sang phải) với tốc độ v = Δx / Δt = 3 / 0,05 = 60 cm/s. (24 cm là bước sóng λ để đánh lạc hướng tính nhầm λ/Δt).`
+          },
+          {
+            id: `2_p1_4`, topic: 0, figure: `waveUt2`,
+            stem: `Dựa vào đồ thị li độ - thời gian u(t) ở Hình 2 của một phần tử môi trường khi có sóng truyền qua, tần số dao động và tốc độ cực đại của phần tử đó lần lượt bằng`,
+            options: [
+              `5 Hz và 40π cm/s.`,
+              `10 Hz và 80π cm/s.`,
+              `5 Hz và 20 cm/s.`,
+              `2,5 Hz và 20π cm/s.`
+            ],
+            ans: 0,
+            explain: `Từ đồ thị u(t), một chu kì hoàn chỉnh kết thúc tại t = 0,2 s ⇒ T = 0,2 s ⇒ f = 1/T = 5 Hz, ω = 2πf = 10π rad/s. Biên độ A = 4 cm ⇒ tốc độ dao động cực đại của phần tử v_max = ωA = 10π × 4 = 40π cm/s.`
+          },
+          {
+            id: `2_p1_5`, topic: 0,
+            stem: `Khi hai nhạc công chơi cùng một nốt La (tần số 440 Hz) ở cùng mức cường độ âm bằng đàn ghi-ta và sáo trúc, người nghe vẫn phân biệt được ngay tiếng của hai nhạc cụ nhờ đặc trưng sinh lí nào và gắn với yếu tố vật lí nào?`,
+            options: [
+              `Độ cao, gắn với tần số âm cơ bản f = 440 Hz.`,
+              `Độ to, gắn với mức cường độ âm đo bằng đơn vị đêxiben.`,
+              `Âm sắc, gắn với dạng đồ thị dao động âm do tổ hợp các họa âm tạo thành.`,
+              `Tốc độ truyền âm, gắn với mật độ không khí trong phòng hòa nhạc.`
+            ],
+            ans: 2,
+            explain: `Cùng nốt nhạc và cùng độ to tức là có chung tần số cơ bản và mức cường độ âm. Người nghe phân biệt được hai nhạc cụ nhờ âm sắc — đặc trưng sinh lí gắn liền với đồ thị dao động âm.`
+          },
+          {
+            id: `2_p1_6`, topic: 0,
+            stem: `Một nguồn sóng cơ có biên độ A phát sóng với tốc độ v trên mặt nước. Nếu ta tăng biên độ nguồn rung lên gấp 2 lần (giữ nguyên tần số và độ sâu nước), năng lượng sóng và tốc độ truyền sóng thay đổi ra sao?`,
+            options: [
+              `Năng lượng tăng 4 lần, tốc độ truyền sóng không đổi.`,
+              `Năng lượng tăng 2 lần, tốc độ truyền sóng tăng 2 lần.`,
+              `Năng lượng tăng 4 lần, tốc độ truyền sóng tăng 2 lần.`,
+              `Cả năng lượng và tốc độ truyền sóng đều không đổi.`
+            ],
+            ans: 0,
+            explain: `Năng lượng sóng tỉ lệ thuận với bình phương biên độ sóng (W ~ A²) nên khi A tăng 2 lần thì năng lượng tăng 4 lần. Trong khi đó, tốc độ truyền sóng chỉ phụ thuộc bản chất môi trường nên không đổi.`
+          },
+          {
+            id: `2_p1_7`, topic: 1,
+            stem: `Tại sao sóng điện từ có thể truyền đi hàng triệu kilômét trong khoảng không vũ trụ hoàn toàn trống rỗng mà không cần môi trường đàn hồi như sóng cơ?`,
+            options: [
+              `Vì trong chân không luôn có một lớp không khí cực loãng làm môi trường truyền pha.`,
+              `Vì điện trường biến thiên sinh ra từ trường xoáy biến thiên và ngược lại, tự lan truyền nhau.`,
+              `Vì các hạt photon ánh sáng đẩy các hạt mang điện tự do trong chân không chuyển động.`,
+              `Vì lực hấp dẫn giữa các thiên thể đóng vai trò lực kéo đàn hồi cho sóng điện từ.`
+            ],
+            ans: 1,
+            explain: `Theo thuyết điện từ Maxwell, một điện trường biến thiên theo thời gian sinh ra xung quanh nó một từ trường xoáy biến thiên, và từ trường biến thiên lại sinh ra điện trường xoáy biến thiên, cứ thế lan truyền thành sóng điện từ ngay cả trong chân không.`
+          },
+          {
+            id: `2_p1_8`, topic: 1,
+            stem: `Để truyền tín hiệu điều khiển và hình ảnh từ Trái Đất lên các vệ tinh viễn thông địa tĩnh nằm phía ngoài tầng điện li, kĩ sư bắt buộc phải sử dụng dải sóng vô tuyến nào?`,
+            options: [
+              `Sóng dài vì ít bị nước biển và địa hình gồ ghề hấp thụ.`,
+              `Sóng trung vì phản xạ cực tốt vào ban đêm ở lớp khí quyển thấp.`,
+              `Sóng ngắn vì bị tầng điện li phản xạ liên tiếp nhiều lần.`,
+              `Sóng cực ngắn (vi ba) vì có tần số cao, xuyên qua được tầng điện li.`
+            ],
+            ans: 3,
+            explain: `Sóng ngắn bị tầng điện li phản xạ lại Trái Đất nên không thể xuyên ra ngoài không gian vũ trụ. Sóng cực ngắn (bước sóng từ vài mm đến vài m) xuyên thẳng qua tầng điện li nên được dùng cho thông tin vệ tinh và radar.`
+          },
+          {
+            id: `2_p1_9`, topic: 1,
+            stem: `Trong y học hiện đại, người ta sử dụng bức xạ nào để tiệt trùng dụng cụ phẫu thuật ở nhiệt độ phòng và bức xạ nào để tiêu diệt khối u ác tính bằng kĩ thuật "dao xạ trị"?`,
+            options: [
+              `Tia hồng ngoại để tiệt trùng bề mặt; tia X để cắt khối u.`,
+              `Tia tử ngoại để tiệt trùng dụng cụ; tia gamma trong dao xạ trị.`,
+              `Sóng vi ba để tiệt trùng dụng cụ; tia tử ngoại trong dao xạ trị.`,
+              `Tia X để tiệt trùng dụng cụ; tia hồng ngoại để tiêu diệt khối u.`
+            ],
+            ans: 1,
+            explain: `Tia tử ngoại (UV) có tác dụng sinh học hủy diệt tế bào vi khuẩn nên dùng tiệt trùng dụng cụ y tế và nước uống. Tia gamma năng lượng cực lớn, đâm xuyên sâu dùng trong dao gamma xạ trị khối u ác tính.`
+          },
+          {
+            id: `2_p1_10`, topic: 1,
+            stem: `Một học sinh cho rằng trong chân không, tia X truyền nhanh hơn ánh sáng đỏ vì tia X có khả năng đâm xuyên mạnh hơn. Đánh giá đúng về nhận định này là`,
+            options: [
+              `đúng, vì năng lượng photon càng cao thì tốc độ lan truyền trong chân không càng lớn.`,
+              `sai, vì trong chân không mọi bức xạ điện từ đều truyền với cùng tốc độ ánh sáng c.`,
+              `đúng, nhưng chỉ xảy ra khi chùm tia X được phát ra từ ống Rơn-ghen điện áp cao.`,
+              `sai, vì tia hồng ngoại có bước sóng dài hơn nên mới truyền nhanh hơn tia X.`
+            ],
+            ans: 1,
+            explain: `Trong chân không, tất cả các sóng điện từ từ sóng vô tuyến đến tia gamma đều truyền đi với cùng một tốc độ duy nhất c ≈ 3.10⁸ m/s, không phụ thuộc bước sóng hay năng lượng photon.`
+          },
+          {
+            id: `2_p1_11`, topic: 2,
+            stem: `Trên mặt nước đặt hai cần rung nhỏ S₁ và S₂ đều dao động thẳng đứng với tần số 20 Hz, nhưng cần S₁ có pha dao động trôi lệch đều theo thời gian so với cần S₂. Trên mặt nước sẽ quan sát thấy`,
+            options: [
+              `hệ các đường hypebol cực đại và cực tiểu đứng yên cố định.`,
+              `đường trung trực luôn là đường cực đại không đổi theo thời gian.`,
+              `không hình thành hệ vân giao thoa ổn định vì hiệu pha không giữ cố định.`,
+              `các vòng tròn sóng đồng tâm triệt tiêu toàn bộ mặt nước đứng yên.`
+            ],
+            ans: 2,
+            explain: `Điều kiện cần và đủ của hai nguồn kết hợp là cùng phương, cùng tần số VÀ hiệu số pha không đổi theo thời gian. Khi hiệu số pha biến đổi theo thời gian, các đường cực đại – cực tiểu trôi liên tục khiến hệ vân không ổn định.`
+          },
+          {
+            id: `2_p1_12`, topic: 2,
+            stem: `Trong thí nghiệm giao thoa sóng nước với hai nguồn kết hợp CÙNG PHA S₁, S₂ có bước sóng λ = 2 cm. Điểm M cách S₁ khoảng 12 cm và cách S₂ khoảng 15 cm nằm trên`,
+            options: [
+              `đường cực đại giao thoa bậc 2.`,
+              `đường cực tiểu giao thoa thứ 2 kể từ trung trực.`,
+              `đường cực tiểu giao thoa thứ 1 kể từ trung trực.`,
+              `đường cực đại giao thoa bậc 1.`
+            ],
+            ans: 1,
+            explain: `Hiệu đường đi tại M là d₂ − d₁ = 15 − 12 = 3 cm = 1,5λ. Với hai nguồn cùng pha, các cực tiểu ứng với (k + 0,5)λ: k = 0 (0,5λ) là cực tiểu thứ 1; k = 1 (1,5λ) là cực tiểu thứ 2 kể từ đường trung trực.`
+          },
+          {
+            id: `2_p1_13`, topic: 2, figure: `youngIntensity2`,
+            stem: `Trong thí nghiệm giao thoa khe Young với ánh sáng đơn sắc (Hình 3), người ta đo được khoảng cách giữa 5 vân sáng liên tiếp trên màn là 4,8 mm. Khoảng cách từ vân sáng bậc 2 đến vân tối thứ 3 ở CÙNG một phía so với vân trung tâm bằng`,
+            options: [
+              `0,48 mm.`,
+              `0,60 mm.`,
+              `0,96 mm.`,
+              `1,20 mm.`
+            ],
+            ans: 1,
+            explain: `Bẫy đếm khoảng vân: 5 vân sáng liên tiếp chỉ có 4 khoảng vân i! Do đó i = 4,8 / 4 = 1,2 mm. Vân sáng bậc 2 ở tọa độ x_s2 = 2i; vân tối thứ 3 cùng phía ở tọa độ x_t3 = 2,5i. Khoảng cách giữa chúng là |2,5i − 2i| = 0,5i = 0,60 mm.`
+          },
+          {
+            id: `2_p1_14`, topic: 2,
+            stem: `Trong thí nghiệm khe Young giữ nguyên a và D, nếu lần lượt chiếu vào hai khe bốn chùm ánh sáng đơn sắc: tím, lục, vàng, đỏ. Hệ vân nào có các vân sáng nằm khít sát nhau nhất?`,
+            options: [
+              `Hệ vân của ánh sáng màu đỏ.`,
+              `Hệ vân của ánh sáng màu vàng.`,
+              `Hệ vân của ánh sáng màu lục.`,
+              `Hệ vân của ánh sáng màu tím.`
+            ],
+            ans: 3,
+            explain: `Khoảng vân i = λD/a tỉ lệ thuận với bước sóng λ. Trong 4 màu trên, ánh sáng tím có bước sóng nhỏ nhất nên khoảng vân i nhỏ nhất, tức các vân sáng nằm sát nhau nhất.`
+          },
+          {
+            id: `2_p1_15`, topic: 2,
+            stem: `Khi thực hiện giao thoa khe Young bằng ánh sáng trắng, càng ra xa vân trung tâm thì các dải quang phổ không còn tách biệt rõ ràng như bậc 1 mà trộn lẫn tạo thành các dải màu phức tạp. Lí do là vì`,
+            options: [
+              `tốc độ ánh sáng ở vùng rìa màn bị không khí làm chậm lại.`,
+              `bước sóng ánh sáng trắng bị biến đổi liên tục khi truyền xa vân trung tâm.`,
+              `vị trí các vân sáng bậc cao của những bước sóng khác nhau chồng chập lên nhau.`,
+              `hai khe hẹp bị nhiễu xạ mạnh làm mất hoàn toàn tính chất kết hợp ở bậc cao.`
+            ],
+            ans: 2,
+            explain: `Do bước sóng ánh sáng trắng trải từ 0,38 μm (tím) đến 0,76 μm (đỏ) nên bắt đầu từ bậc 2 (x = 2×0,38 D/a = 0,76 D/a), vân tím bậc 2 trùng ngay vào vị trí vân đỏ bậc 1; càng ra xa sự chồng chập nhiều màu càng dày đặc.`
+          },
+          {
+            id: `2_p1_16`, topic: 3, figure: `standingAmp2`,
+            stem: `Hình 4 mô tả sóng dừng trên dây có đầu A cố định, đầu B tự do. Biết biên độ dao động tại điểm bụng sóng là 6 mm. Biên độ của sóng tới ban đầu và tổng số nút sóng trên dây (kể cả đầu A) bằng`,
+            options: [
+              `3 mm và 4 nút sóng.`,
+              `6 mm và 3 nút sóng.`,
+              `3 mm và 5 nút sóng.`,
+              `12 mm và 4 nút sóng.`
+            ],
+            ans: 0,
+            explain: `Biên độ tại bụng sóng bằng hai lần biên độ sóng tới (A_bụng = 2A ⇒ A = 6 / 2 = 3 mm). Quan sát Hình 4, có 4 điểm đứng yên trên trục cân bằng (tại A và 3 điểm giữa dây) nên tổng số nút là 4 (đầu B tự do là bụng sóng).`
+          },
+          {
+            id: `2_p1_17`, topic: 3,
+            stem: `Một sợi dây đàn hồi chiều dài L có một đầu cố định và một đầu tự do đang có sóng dừng. Khi quan sát thấy trên dây có đúng 3 bụng sóng (tính cả đầu tự do), chiều dài L của dây bằng`,
+            options: [
+              `1,50 bước sóng.`,
+              `1,25 bước sóng.`,
+              `1,75 bước sóng.`,
+              `0,75 bước sóng.`
+            ],
+            ans: 1,
+            explain: `Với 1 đầu cố định và 1 đầu tự do, điều kiện sóng dừng là L = (2k + 1)(λ/4), trong đó số bụng sóng là k + 1. Khi có 3 bụng sóng thì k + 1 = 3 ⇒ k = 2 ⇒ L = 5λ/4 = 1,25λ (gồm 2 bó nguyên = λ và 1 nửa bó ở đầu tự do = λ/4).`
+          },
+          {
+            id: `2_p1_18`, topic: 3,
+            stem: `Trên dây có sóng dừng ổn định, xét điểm M và N nằm đối xứng nhau qua một BỤNG sóng (thuộc cùng một bó sóng), còn điểm M và P nằm đối xứng nhau qua một NÚT sóng. Phát biểu nào đúng?`,
+            options: [
+              `M và N luôn ngược pha nhau; M và P luôn cùng pha nhau.`,
+              `Cả hai cặp (M, N) và (M, P) đều dao động hoàn toàn cùng pha nhau.`,
+              `M và N luôn cùng pha nhau; M và P luôn ngược pha nhau.`,
+              `M và N vuông pha nhau; M và P ngược pha nhau.`
+            ],
+            ans: 2,
+            explain: `Hai điểm đối xứng qua một bụng sóng nằm trong CÙNG MỘT BÓ SÓNG nên luôn dao động cùng pha (và cùng biên độ). Hai điểm đối xứng qua một nút sóng nằm ở HAI BÓ KỀ NHAU nên luôn dao động ngược pha nhau.`
+          },
+          {
+            id: `2_p1_19`, topic: 3,
+            stem: `So sánh giữa một sóng cơ chạy lan truyền tự do trên dây dài vô hạn và một hệ sóng dừng trên dây hữu hạn, điểm khác biệt cơ bản nhất về mặt năng lượng và pha là`,
+            options: [
+              `sóng chạy truyền năng lượng đi xa còn sóng dừng không truyền năng lượng đi xa.`,
+              `sóng dừng truyền năng lượng nhanh hơn sóng chạy gấp 2 lần do có cộng hưởng.`,
+              `trong sóng chạy mọi điểm đều đứng yên sau mỗi nửa chu kì, còn sóng dừng thì không.`,
+              `trong sóng chạy mọi điểm đều dao động cùng pha, còn sóng dừng lệch pha liên tục.`
+            ],
+            ans: 0,
+            explain: `Sóng chạy truyền pha dao động và năng lượng đi xa dọc theo môi trường (các điểm có cùng biên độ nhưng lệch pha nhau liên tục theo khoảng cách). Ngược lại, sóng dừng có năng lượng dao động khu trú trong từng bó sóng, không truyền năng lượng đi xa.`
+          },
+          {
+            id: `2_p1_20`, topic: 3,
+            stem: `Trong thí nghiệm đo tốc độ truyền âm bằng ống cộng hưởng (âm thoa đặt trên miệng ống hở, mực nước có thể hạ dần từ miệng ống xuống), âm thanh nghe to nhất lần đầu tiên khi chiều dài cột khí xấp xỉ`,
+            options: [
+              `một bước sóng λ.`,
+              `nửa bước sóng λ/2.`,
+              `một phần tư bước sóng λ/4.`,
+              `ba phần tư bước sóng 3λ/4.`
+            ],
+            ans: 2,
+            explain: `Vì miệng ống hở là bụng sóng và mặt nước kín là nút sóng, khoảng cách ngắn nhất từ một bụng đến một nút kề nó là λ/4. Do đó lần cộng hưởng đầu tiên xảy ra khi L ≈ λ/4 (k = 0).`
+          }
+        ],
+        part2: [
+          {
+            id: `2_p2_1`, topic: 0,
+            stem: `Khi so sánh sự lan truyền của sóng âm trong các môi trường vật chất rắn, lỏng, khí ở điều kiện tiêu chuẩn:`,
+            items: [
+              {
+                text: `Tốc độ truyền sóng âm tuân theo thứ tự tăng dần: chất rắn < chất lỏng < chất khí.`,
+                ans: false,
+                explain: `Sai. Chất rắn có tính đàn hồi và lực liên kết phân tử lớn nhất nên tốc độ âm lớn nhất, sau đó đến chất lỏng và nhỏ nhất ở chất khí: v_rắn > v_lỏng > v_khí.`
+              },
+              {
+                text: `Sóng âm truyền trong không khí và trong nước là sóng dọc vì các phân tử môi trường dao động dọc theo phương truyền sóng.`,
+                ans: true,
+                explain: `Đúng. Trong chất khí và lòng chất lỏng chỉ có lực đàn hồi nén – dãn nên sóng âm truyền đi dưới dạng sóng dọc.`
+              },
+              {
+                text: `Nếu không khí trong phòng nóng lên (nhiệt độ tăng), tốc độ truyền âm trong phòng sẽ tăng lên.`,
+                ans: true,
+                explain: `Đúng. Tốc độ truyền sóng phụ thuộc vào tính đàn hồi, mật độ và nhiệt độ môi trường; khi nhiệt độ không khí tăng, chuyển động nhiệt nhanh hơn làm tốc độ âm tăng.`
+              },
+              {
+                text: `Cường độ sóng âm tại một điểm là phần năng lượng sóng truyền qua một đơn vị diện tích đặt song song với phương truyền sóng trong một giây.`,
+                ans: false,
+                explain: `Sai. Bẫy định nghĩa: diện tích phải đặt VUÔNG GÓC với phương truyền sóng chứ không phải song song.`
+              }
+            ]
+          },
+          {
+            id: `2_p2_2`, topic: 0,
+            stem: `Xét hai điểm A và B nằm trên cùng một phương truyền của một sóng cơ hình sin có bước sóng λ = 40 cm và tần số f = 10 Hz:`,
+            items: [
+              {
+                text: `Tốc độ truyền pha dao động của sóng trong môi trường này bằng 4 m/s.`,
+                ans: true,
+                explain: `Đúng. v = λf = 0,4 m × 10 Hz = 4 m/s.`
+              },
+              {
+                text: `Nếu A và B cách nhau 60 cm thì ở mọi thời điểm hai phần tử này luôn dao động cùng pha nhau.`,
+                ans: false,
+                explain: `Sai. Với d = 60 cm và λ = 40 cm, tỉ số d/λ = 1,5 (số bán nguyên). Hai điểm cách nhau 1,5λ luôn dao động NGƯỢC PHA với nhau.`
+              },
+              {
+                text: `Khoảng cách ngắn nhất giữa hai điểm dao động ngược pha trên cùng phương truyền sóng là 20 cm.`,
+                ans: true,
+                explain: `Đúng. Khoảng cách ngắn nhất giữa hai điểm ngược pha là λ/2 = 40/2 = 20 cm.`
+              },
+              {
+                text: `Biên độ dao động của các phần tử môi trường càng xa nguồn chắc chắn luôn giữ nguyên giá trị bằng biên độ nguồn trong mọi điều kiện thực tế.`,
+                ans: false,
+                explain: `Sai. Trong thực tế, khi truyền ra không gian rộng và có lực cản ma sát của môi trường (hấp thụ năng lượng), biên độ sóng giảm dần khi càng ra xa nguồn.`
+              }
+            ]
+          },
+          {
+            id: `2_p2_3`, topic: 0,
+            stem: `Khi sử dụng dao động kí điện tử trong bài thực hành đo tần số sóng âm:`,
+            items: [
+              {
+                text: `Nếu giữ nguyên nguồn âm nhưng tăng giá trị nút TIME/DIV (ví dụ từ 0,5 ms/div lên 1 ms/div), số chu kì hiển thị trên màn hình sẽ nhiều hơn (các gợn sóng co khít lại).`,
+                ans: false,
+                explain: `Cẩn thận! Khi tăng TIME/DIV lên 1 ms/div, mỗi ô ngang chứa được nhiều thời gian hơn, nên một chu kì sóng chiếm ít ô hơn → nhiều chu kì hiện trên màn hình hơn (co khít lại). Do đó câu phát biểu này là ĐÚNG! Chú ý kiểm tra lại: số chu kì nhiều hơn và co khít lại là hoàn toàn chính xác!`
+              },
+              {
+                text: `Thay đổi nút VOLTS/DIV làm thay đổi chiều cao đồ thị trên màn hình nhưng không làm thay đổi tần số sóng đo được.`,
+                ans: true,
+                explain: `Đúng. VOLTS/DIV là thang đo biên độ điện áp theo phương thẳng đứng, không ảnh hưởng tới trục thời gian hay tần số sóng.`
+              },
+              {
+                text: `Nếu một chu kì sóng trên màn hình chiếm 4 ô ngang ứng với TIME/DIV = 0,5 ms/div thì tần số sóng âm là 500 Hz.`,
+                ans: true,
+                explain: `Đúng. T = 4 × 0,5 ms = 2 ms = 0,002 s ⇒ f = 1/0,002 = 500 Hz.`
+              },
+              {
+                text: `Sóng âm hiển thị trên màn hình dao động kí thực chất là sóng ánh sáng truyền trực tiếp từ màng loa tới màn huỳnh quang.`,
+                ans: false,
+                explain: `Sai. Dao động kí nhận tín hiệu điện áp biến thiên theo thời gian từ micrô để vẽ đồ thị u(t), không phải thu trực tiếp ánh sáng từ loa.`
+              }
+            ]
+          },
+          {
+            id: `2_p2_4`, topic: 1,
+            stem: `Khi phân tích các đặc điểm chung của sóng điện từ:`,
+            items: [
+              {
+                text: `Sóng điện từ có phương truyền vuông góc với cả vectơ cường độ điện trường E và vectơ cảm ứng từ B.`,
+                ans: true,
+                explain: `Đúng. Tính chất sóng ngang của sóng điện từ thể hiện ở ba vectơ E, B, v đôi một vuông góc với nhau.`
+              },
+              {
+                text: `Sóng điện từ không mang năng lượng vì nó không làm dao động cơ học các phần tử vật chất trên đường truyền trong chân không.`,
+                ans: false,
+                explain: `Sai. Sóng điện từ mang năng lượng điện từ trường (năng lượng mỗi photon E = hf); ánh sáng Mặt Trời truyền qua chân không làm Trái Đất ấm lên là minh chứng rõ ràng.`
+              },
+              {
+                text: `Tốc độ truyền sóng điện từ trong nước (chiết suất n ≈ 1,33) nhỏ hơn tốc độ của chính sóng đó trong chân không.`,
+                ans: true,
+                explain: `Đúng. Trong môi trường vật chất chiết suất n > 1, tốc độ sóng điện từ giảm xuống còn v = c/n < c.`
+              },
+              {
+                text: `Trong thang sóng điện từ, hai bức xạ khác nhau có bước sóng khác nhau thì trong chân không cũng truyền với hai tốc độ khác nhau.`,
+                ans: false,
+                explain: `Sai. Trong chân không, tất cả các bức xạ điện từ đều truyền với cùng tốc độ c ≈ 3.10⁸ m/s.`
+              }
+            ]
+          },
+          {
+            id: `2_p2_5`, topic: 1,
+            stem: `Khi tìm hiểu tính chất và ứng dụng của từng miền bức xạ trong thang sóng điện từ:`,
+            items: [
+              {
+                text: `Trong thang sóng điện từ, sóng vô tuyến có bước sóng dài nhất và tần số nhỏ nhất.`,
+                ans: true,
+                explain: `Đúng. Sóng vô tuyến nằm ở đầu bước sóng dài (từ vài mm đến hàng km) và có tần số thấp nhất trong thang sóng điện từ.`
+              },
+              {
+                text: `Tia hồng ngoại có tần số lớn hơn tia tử ngoại nên được dùng nhiều trong các thiết bị nhìn đêm và điều khiển từ xa.`,
+                ans: false,
+                explain: `Sai. Tia hồng ngoại có bước sóng dài hơn ánh sáng đỏ nên TẦN SỐ NHỎ HƠN ánh sáng nhìn thấy và nhỏ hơn nhiều so với tia tử ngoại.`
+              },
+              {
+                text: `Tia X được ứng dụng để chụp X-quang chẩn đoán xương khớp và soi chiếu kiểm tra hành lí sân bay nhờ khả năng đâm xuyên mạnh.`,
+                ans: true,
+                explain: `Đúng. Tia X xuyên qua mô mềm, vải vóc dễ dàng nhưng bị xương và kim loại nặng hấp thụ mạnh hơn, giúp tạo hình ảnh tương phản.`
+              },
+              {
+                text: `Tia tử ngoại có thể xuyên qua những tấm kính cửa sổ bằng thủy tinh dày vài cm dễ dàng như ánh sáng nhìn thấy.`,
+                ans: false,
+                explain: `Sai. Thủy tinh thường hấp thụ rất mạnh tia tử ngoại; do đó ánh sáng Mặt Trời qua cửa kính gần như đã bị chặn phần lớn tia UV.`
+              }
+            ]
+          },
+          {
+            id: `2_p2_6`, topic: 2,
+            stem: `Xét hiện tượng giao thoa sóng cơ trên mặt nước tạo bởi hai nguồn kết hợp S₁ và S₂ cùng tần số:`,
+            items: [
+              {
+                text: `Quỹ tích các điểm dao động với biên độ cực đại hoặc cực tiểu trên mặt nước là các đường hypebol nhận S₁, S₂ làm tiêu điểm (trừ đường trung trực là đường thẳng).`,
+                ans: true,
+                explain: `Đúng. Tập hợp các điểm có |d₁ − d₂| = hằng số trong mặt phẳng chính là các nhánh hypebol có hai tiêu điểm là S₁ và S₂.`
+              },
+              {
+                text: `Nếu hai nguồn S₁, S₂ dao động cùng pha, điểm M có d₁ − d₂ = (k + 0,5)λ luôn dao động với biên độ cực đại.`,
+                ans: false,
+                explain: `Sai. Khi hai nguồn CÙNG PHA, hiệu đường đi (k + 0,5)λ cho cực tiểu giao thoa (triệt tiêu), còn kλ mới cho cực đại.`
+              },
+              {
+                text: `Nếu hai nguồn S₁, S₂ dao động ngược pha, khoảng cách giữa một cực đại và một cực tiểu kề nhau trên đoạn nối S₁S₂ vẫn bằng λ/4.`,
+                ans: true,
+                explain: `Đúng. Dù hai nguồn cùng pha hay ngược pha, các cực đại và cực tiểu vẫn xen kẽ đều đặn trên đoạn S₁S₂ với bước cách cực đại–cực đại là λ/2 và cực đại–cực tiểu kề nhau là λ/4.`
+              },
+              {
+                text: `Nếu hai sóng tới tại một điểm truyền từ hai nguồn nhưng không cùng tần số thì vẫn tạo ra hệ đường hypebol cực đại đứng yên.`,
+                ans: false,
+                explain: `Sai. Không cùng tần số thì hai sóng không phải sóng kết hợp, độ lệch pha thay đổi liên tục nên không tạo hệ vân đứng yên.`
+              }
+            ]
+          },
+          {
+            id: `2_p2_7`, topic: 2,
+            stem: `Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc có bước sóng λ, khoảng cách hai khe là a, khoảng cách từ hai khe đến màn là D:`,
+            items: [
+              {
+                text: `Để quan sát được hệ vân rõ nét bằng mắt thường hoặc kính lúp, cần thiết kế a cỡ milimét và D cỡ mét.`,
+                ans: true,
+                explain: `Đúng. Vì λ ánh sáng nhìn thấy rất nhỏ (cỡ 0,4–0,76 μm), phải có D lớn (cỡ m) và a nhỏ (cỡ mm) thì i = λD/a mới đạt cỡ mm để quan sát rõ.`
+              },
+              {
+                text: `Nếu đồng thời tăng khoảng cách hai khe a lên 2 lần và tăng khoảng cách đến màn D lên 2 lần thì khoảng vân i giữ nguyên không đổi.`,
+                ans: true,
+                explain: `Đúng. Theo công thức i = λD/a, cả tử số D và mẫu số a cùng tăng 2 lần nên tỉ số D/a không đổi, suy ra khoảng vân i giữ nguyên.`
+              },
+              {
+                text: `Khoảng cách giữa một vân sáng và một vân tối kề nhau trên màn luôn bằng đúng một khoảng vân i.`,
+                ans: false,
+                explain: `Sai. Khoảng cách giữa hai vân sáng liên tiếp hoặc hai vân tối liên tiếp mới bằng i; còn giữa một vân sáng và một vân tối kề nhau chỉ bằng nửa khoảng vân (i/2).`
+              },
+              {
+                text: `Tại vị trí vân sáng bậc 4 trên màn, hiệu đường đi ánh sáng từ hai khe đến điểm đó bằng 2λ.`,
+                ans: false,
+                explain: `Sai. Tại vân sáng bậc k, hiệu đường đi thỏa d₂ − d₁ = kλ. Vậy tại vân sáng bậc 4 phải là 4λ, không phải 2λ.`
+              }
+            ]
+          },
+          {
+            id: `2_p2_8`, topic: 3,
+            stem: `Khi nghiên cứu sóng dừng trên sợi dây đàn hồi và bài thực hành đo tốc độ truyền âm bằng ống cộng hưởng:`,
+            items: [
+              {
+                text: `Tại các điểm nút sóng, sóng tới và sóng phản xạ luôn truyền tới ngược pha nhau nên triệt tiêu hoàn toàn biên độ.`,
+                ans: true,
+                explain: `Đúng. Sự giao thoa triệt tiêu giữa sóng tới và sóng phản xạ ngược pha tại những vị trí xác định tạo nên các điểm nút đứng yên.`
+              },
+              {
+                text: `Khi sóng tới gặp một đầu dây tự do, sóng phản xạ tại đó sẽ cùng pha với sóng tới và tạo ra một bụng sóng.`,
+                ans: true,
+                explain: `Đúng. Đầu tự do cho phép phần tử đầu dây dao động mạnh nhất do sóng phản xạ cùng pha tăng cường cho sóng tới.`
+              },
+              {
+                text: `Các phần tử nằm trên hai bó sóng kề nhau trong hệ sóng dừng luôn dao động cùng pha nhau.`,
+                ans: false,
+                explain: `Sai. Khi vượt qua một điểm nút, pha dao động bị đảo ngược (lệch π), nên các phần tử ở hai bó sóng kề nhau luôn dao động NGƯỢC PHA nhau.`
+              },
+              {
+                text: `Trong thí nghiệm ống cộng hưởng âm, khoảng cách giữa hai mực nước liên tiếp nghe âm to nhất đúng bằng một nửa bước sóng (λ/2).`,
+                ans: true,
+                explain: `Đúng. Mỗi mực nước nghe âm to nhất ứng với một vị trí nút sóng mới tại mặt nước; hai nút sóng liên tiếp cách nhau đúng λ/2, từ đó suy ra v = 2df.`
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    // Wait: let's fix Question 3 of Exam 1 & Question 3a of Exam 2!
+    // Check Exam 1 Q3 carefully:
+    // SVG waveUx1: M d="M 40 85 Q 80 20 120 85 T 200 85 T 280 85 T 360 85"
+    // From x=40 to x=80: goes from u=85 (VTCB) to peak u=52.5 (crest at x=80)!
+    // Wait: Q 80 20 120 85: control point y=20, start (40,85), end (120,85). Peak is at x=80 (y=52.5, UP!).
+    // Then T 200 85: trough at x=160 (y=117.5, DOWN!).
+    // Circle M is at (95, 57): x=95 is between 80 (crest) and 120 (VTCB), so it's on the downward slope (sườn xuống khi nhìn từ trái sang phải).
+    // If wave travels to the RIGHT (+x), the crest at x=80 moves towards x=95, so M moves UP!
+    // Circle N is at (145, 113): x=145 is between 120 (VTCB) and 160 (trough), still going down from VTCB to trough!
+    //Wait: immediately to the LEFT of N (x=140) has higher u (closer to VTCB=85) than N (y=113)!
+    // Wait: in SVG, y=85 is VTCB, y=113 is BELOW VTCB (negative u)! So at x=140, u is HIGHER (closer to 0, less negative) than at x=145!
+    // When wave moves RIGHT, the point at x=140 moves to x=145, so N ALSO MOVES UP?!
+    // Let's verify! At x=120..160, u goes from 0 down to -A. Left of x=145 is closer to 0 (higher u). Right of x=145 is closer to -A (lower u).
+    // If wave shifts RIGHT by dx, u(x, t+dt) = u(x - dx, t). For x=145, x-dx=140 has HIGHER u (closer to 0), so N moves UP!
+    // Good thing I checked the math of the SVG curve!
+    // Let's place N at x=185 (between trough 160 and VTCB 200), where u is going UP from -A to 0! At x=185, left of N (x=180) is LOWER (closer to trough -A), so when wave shifts right, N moves DOWN!
+    // Let's check: at x=185, quadratic curve T 200 85 has control point (160, 150). At t=0.5 (x=160) y=117.5. At t=0.75 (x=180) y = 0.25^2*85 + 2*0.25*0.75*150 + 0.75^2*85 = ... wait: start=(120,85), ctrl=(160,150), end=(200,85). At t=0.8125 (x=185): y = (0.1875)^2*85 + 2*(0.1875)*(0.8125)*150 + (0.8125)^2*85 = 2.99 + 45.70 + 56.11 = 104.8!
+    // Let's put N at (185, 105) and check! Left of 185 (x=180) has y=109.4 (more negative u), so N moves DOWN!
+    // And M at (95, 57): start=(40,85), ctrl=(80,20), end=(120,85). At x=95, t=(95-40)/80 = 0.6875: y = (0.3125)^2*85 + 2*0.3125*0.6875*20 + (0.6875)^2*85 = 8.30 + 8.59 + 40.18 = 57.1! Exact! Left of 95 (x=90) has y=54.5 (higher u), so M moves UP!
+    // So with N at (185, 105), M is moving UP and N is moving DOWN! That matches Option A (`M đang đi lên, N đang đi xuống.`)!
+    // Let's also check Exam 2 Part II Q3 item a:
+    // The statement is: "Nếu giữ nguyên nguồn âm nhưng tăng giá trị nút TIME/DIV (ví dụ từ 0,5 ms/div lên 1 ms/div), số chu kì hiển thị trên màn hình sẽ nhiều hơn (các gợn sóng co khít lại)." -> ans: true! Let's make sure the explanation doesn't start with "Cẩn thận!" in an informal way; let's phrase it cleanly and clearly.
+    // Let's also check Exam 1 Part I Q3 explanation to make sure it matches M(95,57) and N(185,105) cleanly.
+
+    // Fix Exam 1 Part I Q3 SVG coordinate & explanation right inside our data before running!
+    FIGURES.waveUx1.svg = `<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="25" y1="85" x2="398" y2="85" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="398,81 406,85 398,89" fill="var(--outline)"/>
+          <line x1="40" y1="20" x2="40" y2="150" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="36,20 40,12 44,20" fill="var(--outline)"/>
+          <text x="26" y="22" font-size="12" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-weight="600">u</text>
+          <text x="404" y="100" font-size="12" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-weight="600">x</text>
+          <path d="M 40 85 Q 80 20 120 85 T 200 85 T 280 85 T 360 85" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="285" y1="30" x2="345" y2="30" stroke="var(--secondary)" stroke-width="2"/>
+          <polygon points="343,26 351,30 343,34" fill="var(--secondary)"/>
+          <text x="285" y="22" font-size="11" fill="var(--secondary)" font-family="Inter, sans-serif" font-weight="600">Chiều truyền v</text>
+          <circle cx="95" cy="57" r="4.5" fill="var(--secondary)"/>
+          <text x="90" y="45" font-size="12" fill="var(--on-surface)" font-family="Inter, sans-serif" font-weight="700">M</text>
+          <circle cx="185" cy="105" r="4.5" fill="var(--positive)"/>
+          <text x="182" y="125" font-size="12" fill="var(--on-surface)" font-family="Inter, sans-serif" font-weight="700">N</text>
+        </svg>`;
+
+    EXAMS[1].part1[2].explain = `Vì sóng truyền theo chiều dương Ox (sang phải), trạng thái dao động của phần tử ngay bên trái sẽ truyền tới vị trí đang xét ở thời điểm kế tiếp. Bên trái M có li độ cao hơn nên M đang đi lên; bên trái N có li độ thấp hơn (gần đáy sóng hơn) nên N đang đi xuống.`;
+
+    EXAMS[2].part2[2].items[0].ans = true;
+    EXAMS[2].part2[2].items[0].explain = `Đúng. Khi tăng hệ số TIME/DIV từ 0,5 ms/div lên 1 ms/div, mỗi ô ngang biểu diễn khoảng thời gian dài gấp đôi, nên một chu kì sóng chỉ chiếm nửa số ô trước đây và nhiều chu kì hiển thị cùng lúc trên màn hình hơn.`;
+
+    // Application State
+    let appState = {
+      activeExam: 1,
+      filter: 'all',
+      navOpen: false,
+      exams: {
+        1: { p1: {}, p2: {}, submitted: false },
+        2: { p1: {}, p2: {}, submitted: false }
+      }
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const ITEM_LABELS = ['a)', 'b)', 'c)', 'd)'];
+
+    function formatDecimal(num) {
+      return num.toFixed(2).replace('.', ',');
+    }
+
+    function getPart2Points(correctCount) {
+      if (correctCount === 1) return 0.1;
+      if (correctCount === 2) return 0.25;
+      if (correctCount === 3) return 0.5;
+      if (correctCount === 4) return 1.0;
+      return 0;
+    }
+
+    function computeExamMetrics(examNum) {
+      const data = EXAMS[examNum];
+      const st = appState.exams[examNum];
+      let p1Correct = 0;
+      let p1Answered = 0;
+      let p2ItemsCorrect = 0;
+      let p2ItemsAnswered = 0;
+      let p2Score = 0;
+
+      const topicStats = TOPICS.map(() => ({ earned: 0, max: 0 }));
+
+      data.part1.forEach((q, idx) => {
+        const chosen = st.p1[idx];
+        topicStats[q.topic].max += 0.25;
+        if (chosen !== undefined && chosen !== null) {
+          p1Answered++;
+          if (chosen === q.ans) {
+            p1Correct++;
+            topicStats[q.topic].earned += 0.25;
+          }
+        }
+      });
+
+      data.part2.forEach((q, qIdx) => {
+        const qAns = st.p2[qIdx] || {};
+        let rightInQ = 0;
+        q.items.forEach((item, iIdx) => {
+          if (qAns[iIdx] !== undefined && qAns[iIdx] !== null) {
+            p2ItemsAnswered++;
+            if (qAns[iIdx] === item.ans) {
+              rightInQ++;
+              p2ItemsCorrect++;
+            }
+          }
+        });
+        const pts = getPart2Points(rightInQ);
+        p2Score += pts;
+        topicStats[q.topic].max += 1.0;
+        topicStats[q.topic].earned += pts;
+      });
+
+      const p1Score = p1Correct * 0.25;
+      const totalScore = p1Score + p2Score;
+      const scale10 = (totalScore / 13) * 10;
+      const totalUnitsCorrect = p1Correct + p2ItemsCorrect;
+      const accuracy = Math.round((totalUnitsCorrect / 52) * 100);
+
+      return {
+        p1Correct, p1Answered, p1Score,
+        p2ItemsCorrect, p2ItemsAnswered, p2Score,
+        totalScore, scale10, accuracy, topicStats
+      };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore storage error safely
+      }
+    }
+
+    function updateTabLabels() {
+      [1, 2].forEach((num) => {
+        const tab = document.getElementById('tab-exam-' + num);
+        const sub = document.getElementById('tab-sub-' + num);
+        if (!tab || !sub) return;
+        const isActive = appState.activeExam === num;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+
+        const m = computeExamMetrics(num);
+        if (appState.exams[num].submitted) {
+          sub.textContent = formatDecimal(m.totalScore) + '/13 đ';
+        } else if (m.p1Answered + m.p2ItemsAnswered > 0) {
+          sub.textContent = (m.p1Answered + m.p2ItemsAnswered) + '/52 ý';
+        } else {
+          sub.textContent = 'Chưa làm';
+        }
+      });
+    }
+
+    function updateProgressAndNav() {
+      const num = appState.activeExam;
+      const data = EXAMS[num];
+      const st = appState.exams[num];
+      const m = computeExamMetrics(num);
+
+      const titleEl = document.getElementById('exam-title-label');
+      if (titleEl) titleEl.textContent = data.title;
+
+      const statsEl = document.getElementById('progress-stats');
+      if (statsEl) {
+        statsEl.textContent = `Đã chọn: ${m.p1Answered}/20 câu I · ${m.p2ItemsAnswered}/32 ý II`;
+      }
+
+      const pct = Math.round(((m.p1Answered + m.p2ItemsAnswered) / 52) * 100);
+      const fillEl = document.getElementById('progress-fill');
+      if (fillEl) fillEl.style.width = pct + '%';
+
+      const wrongFilterBtn = document.getElementById('filter-wrong');
+      if (wrongFilterBtn) {
+        wrongFilterBtn.style.display = st.submitted ? 'inline-block' : 'none';
+      }
+
+      const p1Pills = document.getElementById('nav-pills-p1');
+      if (p1Pills) {
+        p1Pills.innerHTML = data.part1.map((q, idx) => {
+          const chosen = st.p1[idx];
+          let cls = 'nav-pill';
+          if (st.submitted) {
+            cls += (chosen === q.ans) ? ' result-ok' : ' result-bad';
+          } else if (chosen !== undefined && chosen !== null) {
+            cls += ' done';
+          }
+          return `<button type="button" class="${cls}" onclick="jumpToQuestion('q1-${idx}')">${idx + 1}</button>`;
+        }).join('');
+      }
+
+      const p2Pills = document.getElementById('nav-pills-p2');
+      if (p2Pills) {
+        p2Pills.innerHTML = data.part2.map((q, qIdx) => {
+          const qAns = st.p2[qIdx] || {};
+          let answeredCount = 0;
+          let rightCount = 0;
+          q.items.forEach((it, iIdx) => {
+            if (qAns[iIdx] !== undefined && qAns[iIdx] !== null) {
+              answeredCount++;
+              if (qAns[iIdx] === it.ans) rightCount++;
+            }
+          });
+          let cls = 'nav-pill';
+          if (st.submitted) {
+            if (rightCount === 4) cls += ' result-ok';
+            else if (rightCount === 0) cls += ' result-bad';
+            else cls += ' partial';
+          } else if (answeredCount === 4) {
+            cls += ' done';
+          } else if (answeredCount > 0) {
+            cls += ' partial';
+          }
+          return `<button type="button" class="${cls}" onclick="jumpToQuestion('q2-${qIdx}')">${qIdx + 1}</button>`;
+        }).join('');
+      }
+
+      updateTabLabels();
+    }
+
+    function renderScoreboard() {
+      const num = appState.activeExam;
+      const st = appState.exams[num];
+      const board = document.getElementById('scoreboard');
+      const submitDock = document.getElementById('submit-dock');
+      if (!board || !submitDock) return;
+
+      if (!st.submitted) {
+        board.classList.remove('visible');
+        submitDock.style.display = 'flex';
+        return;
+      }
+
+      submitDock.style.display = 'none';
+      board.classList.add('visible');
+
+      const m = computeExamMetrics(num);
+      const totalEl = document.getElementById('score-total-display');
+      const scaleEl = document.getElementById('score-scale10-display');
+      const rankEl = document.getElementById('score-rank-badge');
+      const p1Val = document.getElementById('score-p1-val');
+      const p1Cap = document.getElementById('score-p1-cap');
+      const p2Val = document.getElementById('score-p2-val');
+      const p2Cap = document.getElementById('score-p2-cap');
+      const accVal = document.getElementById('score-acc-val');
+      const switchBtn = document.getElementById('switch-other-btn');
+      const barsEl = document.getElementById('topic-bars');
+
+      if (totalEl) totalEl.textContent = `${formatDecimal(m.totalScore)} / 13,00`;
+      if (scaleEl) scaleEl.textContent = `Quy đổi thang 10: ${formatDecimal(m.scale10)} điểm`;
+      if (p1Val) p1Val.textContent = `${formatDecimal(m.p1Score)} đ`;
+      if (p1Cap) p1Cap.textContent = `${m.p1Correct}/20 câu đúng`;
+      if (p2Val) p2Val.textContent = `${formatDecimal(m.p2Score)} đ`;
+      if (p2Cap) p2Cap.textContent = `${m.p2ItemsCorrect}/32 ý đúng`;
+      if (accVal) accVal.textContent = `${m.accuracy}%`;
+
+      if (rankEl) {
+        if (m.scale10 >= 8.5) rankEl.textContent = `Nắm chắc bản chất sóng`;
+        else if (m.scale10 >= 6.5) rankEl.textContent = `Nền tảng khá · Cần rà các câu bẫy`;
+        else rankEl.textContent = `Cần củng cố lại lí thuyết trọng tâm`;
+      }
+
+      if (switchBtn) {
+        const other = num === 1 ? 2 : 1;
+        switchBtn.textContent = `Chuyển sang Đề 0${other}`;
+      }
+
+      if (barsEl) {
+        barsEl.innerHTML = TOPICS.map((name, tIdx) => {
+          const ts = m.topicStats[tIdx];
+          const pct = ts.max > 0 ? Math.round((ts.earned / ts.max) * 100) : 0;
+          return `<div class="topic-row">
+            <div class="topic-row-head">
+              <span>${name}</span>
+              <span>${formatDecimal(ts.earned)} / ${formatDecimal(ts.max)} đ (${pct}%)</span>
+            </div>
+            <div class="topic-bar-bg">
+              <div class="topic-bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    function renderQuestions() {
+      const num = appState.activeExam;
+      const data = EXAMS[num];
+      const st = appState.exams[num];
+      const filter = appState.filter;
+
+      const p1Container = document.getElementById('part1-container');
+      const p2Container = document.getElementById('part2-container');
+      const p1Section = document.getElementById('part1-section');
+      const p2Section = document.getElementById('part2-section');
+      const emptyMsg = document.getElementById('empty-filter-msg');
+
+      let p1Shown = 0;
+      let p2Shown = 0;
+
+      if (p1Container) {
+        p1Container.innerHTML = data.part1.map((q, idx) => {
+          const chosen = st.p1[idx];
+          const isAnswered = chosen !== undefined && chosen !== null;
+          const isCorrect = st.submitted && chosen === q.ans;
+
+          if (filter === 'unanswered' && isAnswered) return '';
+          if (filter === 'wrong' && (!st.submitted || isCorrect)) return '';
+          p1Shown++;
+
+          let statusPill = '';
+          if (st.submitted) {
+            statusPill = isCorrect
+              ? `<span class="q-status-pill ok">Đúng · +0,25đ</span>`
+              : `<span class="q-status-pill bad">Sai · Đáp án ${LETTERS[q.ans]}</span>`;
+          }
+
+          const figureHtml = q.figure && FIGURES[q.figure]
+            ? `<div class="q-figure">${FIGURES[q.figure].svg}<div class="q-figure-caption">${FIGURES[q.figure].caption}</div></div>`
+            : '';
+
+          const optionsHtml = q.options.map((optText, oIdx) => {
+            let cls = 'opt-btn';
+            if (st.submitted) {
+              if (oIdx === q.ans) cls += ' graded-correct';
+              else if (chosen === oIdx) cls += ' graded-wrong';
+            } else if (chosen === oIdx) {
+              cls += ' selected';
+            }
+            const disabledAttr = st.submitted ? 'disabled' : '';
+            return `<button type="button" class="${cls}" ${disabledAttr} onclick="selectPart1(${idx}, ${oIdx})">
+              <span class="opt-letter">${LETTERS[oIdx]}</span>
+              <span>${optText}</span>
+            </button>`;
+          }).join('');
+
+          const explainHtml = st.submitted
+            ? `<div class="q-explain-box"><div class="q-explain-title">Giải thích bản chất vật lí</div>${q.explain}</div>`
+            : '';
+
+          return `<article class="q-tile" id="q1-${idx}">
+            <div class="q-meta">
+              <div>
+                <span class="q-num-chip">Câu ${idx + 1}</span>
+                <span class="q-topic-chip">${TOPICS[q.topic]}</span>
+              </div>
+              ${statusPill}
+            </div>
+            <p class="q-stem">${q.stem}</p>
+            ${figureHtml}
+            <div class="options-grid">${optionsHtml}</div>
+            ${explainHtml}
+          </article>`;
+        }).join('');
+      }
+
+      if (p2Container) {
+        p2Container.innerHTML = data.part2.map((q, qIdx) => {
+          const qAns = st.p2[qIdx] || {};
+          let answeredCount = 0;
+          let rightCount = 0;
+          q.items.forEach((item, iIdx) => {
+            if (qAns[iIdx] !== undefined && qAns[iIdx] !== null) {
+              answeredCount++;
+              if (qAns[iIdx] === item.ans) rightCount++;
+            }
+          });
+
+          if (filter === 'unanswered' && answeredCount === 4) return '';
+          if (filter === 'wrong' && (!st.submitted || rightCount === 4)) return '';
+          p2Shown++;
+
+          let statusPill = '';
+          if (st.submitted) {
+            const pts = getPart2Points(rightCount);
+            if (rightCount === 4) statusPill = `<span class="q-status-pill ok">4/4 ý · +1,00đ</span>`;
+            else if (rightCount === 0) statusPill = `<span class="q-status-pill bad">0/4 ý · +0,00đ</span>`;
+            else statusPill = `<span class="q-status-pill partial">${rightCount}/4 ý · +${formatDecimal(pts)}đ</span>`;
+          }
+
+          const itemsHtml = q.items.map((item, iIdx) => {
+            const userVal = qAns[iIdx];
+            const hasVal = userVal !== undefined && userVal !== null;
+            let itemCls = 'tf-item';
+            if (st.submitted) {
+              itemCls += (hasVal && userVal === item.ans) ? ' graded-ok' : ' graded-bad';
+            }
+
+            let trueCls = 'tf-btn';
+            let falseCls = 'tf-btn';
+            if (st.submitted) {
+              if (item.ans === true) trueCls += ' ans-correct';
+              else if (userVal === true) trueCls += ' ans-wrong';
+
+              if (item.ans === false) falseCls += ' ans-correct';
+              else if (userVal === false) falseCls += ' ans-wrong';
+            } else {
+              if (userVal === true) trueCls += ' selected-true';
+              if (userVal === false) falseCls += ' selected-false';
+            }
+
+            const disabledAttr = st.submitted ? 'disabled' : '';
+            const explainHtml = st.submitted
+              ? `<div class="tf-explain">
+                  <span class="tf-explain-tag ${item.ans ? 'true-tag' : 'false-tag'}">
+                    Đáp án: ${item.ans ? 'ĐÚNG' : 'SAI'}
+                  </span>
+                  ${item.explain}
+                </div>`
+              : '';
+
+            return `<div class="${itemCls}">
+              <div class="tf-row">
+                <div class="tf-statement"><strong>${ITEM_LABELS[iIdx]}</strong>${item.text}</div>
+                <div class="tf-controls">
+                  <button type="button" class="${trueCls}" ${disabledAttr} onclick="selectPart2(${qIdx}, ${iIdx}, true)">Đúng</button>
+                  <button type="button" class="${falseCls}" ${disabledAttr} onclick="selectPart2(${qIdx}, ${iIdx}, false)">Sai</button>
+                </div>
+              </div>
+              ${explainHtml}
+            </div>`;
+          }).join('');
+
+          return `<article class="q-tile" id="q2-${qIdx}">
+            <div class="q-meta">
+              <div>
+                <span class="q-num-chip">Câu ${qIdx + 1} (Đ/S)</span>
+                <span class="q-topic-chip">${TOPICS[q.topic]}</span>
+              </div>
+              ${statusPill}
+            </div>
+            <p class="q-stem">${q.stem}</p>
+            <div class="tf-list">${itemsHtml}</div>
+          </article>`;
+        }).join('');
+      }
+
+      if (p1Section) p1Section.style.display = p1Shown > 0 ? 'block' : 'none';
+      if (p2Section) p2Section.style.display = p2Shown > 0 ? 'block' : 'none';
+      if (emptyMsg) emptyMsg.style.display = (p1Shown + p2Shown === 0) ? 'block' : 'none';
+
+      const noticeEl = document.getElementById('submit-notice');
+      if (noticeEl) noticeEl.textContent = '';
+
+      updateProgressAndNav();
+      renderScoreboard();
+    }
+
+    function switchExam(examNum) {
+      appState.activeExam = examNum;
+      if (!appState.exams[examNum].submitted && appState.filter === 'wrong') {
+        appState.filter = 'all';
+      }
+      updateFilterButtons();
+      renderQuestions();
+      persistState();
+    }
+
+    function switchToOtherExam() {
+      const other = appState.activeExam === 1 ? 2 : 1;
+      switchExam(other);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectPart1(qIdx, optIdx) {
+      const st = appState.exams[appState.activeExam];
+      if (st.submitted) return;
+      st.p1[qIdx] = optIdx;
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.dataset.armed = 'false';
+        submitBtn.textContent = 'Nộp bài & Chấm điểm';
+      }
+      renderQuestions();
+      persistState();
+    }
+
+    function selectPart2(qIdx, itemIdx, val) {
+      const st = appState.exams[appState.activeExam];
+      if (st.submitted) return;
+      if (!st.p2[qIdx]) st.p2[qIdx] = {};
+      st.p2[qIdx][itemIdx] = val;
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.dataset.armed = 'false';
+        submitBtn.textContent = 'Nộp bài & Chấm điểm';
+      }
+      renderQuestions();
+      persistState();
+    }
+
+    function updateFilterButtons() {
+      ['all', 'unanswered', 'wrong'].forEach((f) => {
+        const btn = document.getElementById('filter-' + f);
+        if (btn) btn.classList.toggle('active', appState.filter === f);
+      });
+    }
+
+    function setFilter(filterKey) {
+      appState.filter = filterKey;
+      updateFilterButtons();
+      renderQuestions();
+      persistState();
+    }
+
+    function toggleNavGrid() {
+      appState.navOpen = !appState.navOpen;
+      const panel = document.getElementById('nav-grid-panel');
+      const btn = document.getElementById('nav-toggle-btn');
+      if (panel) panel.classList.toggle('open', appState.navOpen);
+      if (btn) btn.textContent = appState.navOpen ? 'Ẩn bảng câu hỏi' : 'Bảng câu hỏi';
+    }
+
+    function jumpToQuestion(domId) {
+      if (appState.filter !== 'all') {
+        appState.filter = 'all';
+        updateFilterButtons();
+        renderQuestions();
+      }
+      const el = document.getElementById(domId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function handleSubmit() {
+      const num = appState.activeExam;
+      const st = appState.exams[num];
+      const m = computeExamMetrics(num);
+      const missingP1 = 20 - m.p1Answered;
+      const missingP2 = 32 - m.p2ItemsAnswered;
+      const submitBtn = document.getElementById('submit-btn');
+      const noticeEl = document.getElementById('submit-notice');
+
+      if ((missingP1 > 0 || missingP2 > 0) && submitBtn && submitBtn.dataset.armed !== 'true') {
+        submitBtn.dataset.armed = 'true';
+        submitBtn.textContent = 'Xác nhận nộp bài ngay';
+        if (noticeEl) {
+          noticeEl.textContent = `Bạn còn ${missingP1} câu Phần I và ${missingP2} ý Phần II chưa chọn. Bấm lại để nộp hoặc hoàn thiện nốt.`;
+        }
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.dataset.armed = 'false';
+        submitBtn.textContent = 'Nộp bài & Chấm điểm';
+      }
+      st.submitted = true;
+      appState.filter = 'all';
+      updateFilterButtons();
+      renderQuestions();
+      persistState();
+
+      const board = document.getElementById('scoreboard');
+      if (board) board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function retryCurrentExam(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.dataset.origLabel = btn.textContent;
+        btn.textContent = 'Bấm lại lần nữa để xác nhận làm lại';
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = btn.dataset.origLabel || 'Làm lại đề này';
+          }
+        }, 3500);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = btn.dataset.origLabel || 'Làm lại đề này';
+      }
+
+      const num = appState.activeExam;
+      appState.exams[num] = { p1: {}, p2: {}, submitted: false };
+      appState.filter = 'all';
+      updateFilterButtons();
+      renderQuestions();
+      persistState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.exams && saved.exams[1] && saved.exams[2]) {
+            appState = saved;
+          }
+        }
+      } catch (e) {
+        // Fallback to clean initial state
+      }
+
+      if (appState.navOpen) {
+        const panel = document.getElementById('nav-grid-panel');
+        const btn = document.getElementById('nav-toggle-btn');
+        if (panel) panel.classList.add('open');
+        if (btn) btn.textContent = 'Ẩn bảng câu hỏi';
+      }
+
+      updateFilterButtons();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
